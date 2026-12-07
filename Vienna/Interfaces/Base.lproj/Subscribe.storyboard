@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="2KB-Uw-ELh">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="ejn-LP-hek">
     <dependencies>
         <deployment identifier="macosx"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23727"/>
@@ -7,12 +7,25 @@
     </dependencies>
     <scenes>
         <!--Subscribe View Controller-->
+        <scene sceneID="Msg-0K-ygI">
+            <objects>
+                <viewController id="ejn-LP-hek" customClass="VNASubscribeViewController" sceneMemberID="viewController">
+                    <containerView key="view" id="W6i-FW-1gM">
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="300"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    </containerView>
+                </viewController>
+                <customObject id="VlB-S4-CUb" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+        <!--Subscription Source View Controller-->
         <scene sceneID="Yi7-G1-omd">
             <objects>
-                <viewController id="2KB-Uw-ELh" customClass="VNASubscribeViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SubscriptionSourceViewController" id="2KB-Uw-ELh" customClass="VNASubscriptionSourceViewController" sceneMemberID="viewController">
                     <view key="view" id="MMC-oA-yLt">
                         <rect key="frame" x="0.0" y="0.0" width="450" height="281"/>
-                        <autoresizingMask key="autoresizingMask"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="wJ5-4V-x2L">
                                 <rect key="frame" x="18" y="245" width="414" height="16"/>
@@ -166,7 +179,7 @@ DQ
                 <customObject id="l2l-94-OEr" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
                 <userDefaultsController representsSharedInstance="YES" id="HED-8f-4GH"/>
             </objects>
-            <point key="canvasLocation" x="679" y="1125"/>
+            <point key="canvasLocation" x="0.0" y="450"/>
         </scene>
     </scenes>
 </document>

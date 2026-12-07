@@ -23,13 +23,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-// When this view controller is presented via -presentViewControllerAsSheet: or
-// -presentViewControllerAsModalWindow:, it will become the window's delegate.
 NS_SWIFT_NAME(SubscribeViewController)
-@interface VNASubscribeViewController : NSViewController <NSTextFieldDelegate,
-                                                          NSWindowDelegate>
+@interface VNASubscribeViewController : NSViewController
 
-+ (VNASubscribeViewController *)instantiateFromStoryboard;
++ (instancetype)instantiateFromStoryboard;
 
 /// The request's data will be displayed when the view controller is presented.
 /// - Important: Setting this while the view is presented won't have any effect.
