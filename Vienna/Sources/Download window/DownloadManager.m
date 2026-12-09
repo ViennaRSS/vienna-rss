@@ -292,9 +292,9 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
                                                               format:NULL
                                                                error:NULL];
         if ([plist isKindOfClass:[NSArray class]]) {
-            id firstObject = ((NSArray *)plist).firstObject;
-            if ([firstObject isKindOfClass:[NSString class]]) {
-                return firstObject;
+            id lastObject = ((NSArray *)plist).lastObject;
+            if ([lastObject isKindOfClass:[NSString class]]) {
+                return lastObject;
             }
         }
     }
