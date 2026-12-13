@@ -43,7 +43,6 @@
 #import "SearchMethod.h"
 #import "OpenReader.h"
 #import "Database.h"
-#import "NSURL+CaminoExtensions.h"
 #import "PluginManager.h"
 #import "ArticleController.h"
 #import "FoldersTree.h"
@@ -134,23 +133,6 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
     }
 
     return _pluginManager;
-}
-
-/* awakeFromNib
- * Do all the stuff that only makes sense after our NIB has been loaded and connected.
- */
--(void)awakeFromNib
-{
-    // We need to register the handlers early to catch events fired on launch.
-    NSAppleEventManager *em = [NSAppleEventManager sharedAppleEventManager];
-    [em setEventHandler:self
-            andSelector:@selector(getUrl:withReplyEvent:)
-          forEventClass:kInternetEventClass
-             andEventID:kAEGetURL];
-    [em setEventHandler:self
-            andSelector:@selector(getUrl:withReplyEvent:)
-          forEventClass:'WWW!'    // A particularly ancient AppleEvent that dates
-             andEventID:'OURL'];  // back to the Spyglass days.
 }
 
 /* doSafeInitialisation
@@ -430,20 +412,11 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
     return NSTerminateNow;
 }
 
-- (void)unregisterEventHandlers
-{
-    NSAppleEventManager* em = [NSAppleEventManager sharedAppleEventManager];
-    [em removeEventHandlerForEventClass:kInternetEventClass
-                             andEventID:kAEGetURL];
-}
-
 /* applicationWillTerminate
  * This is where we put the clean-up code.
  */
 -(void)applicationWillTerminate:(NSNotification *)aNotification
 {
-    [self unregisterEventHandlers];
-    
 	if (didCompleteInitialisation) {
 		// Put back the original app icon
 		[NSApp.dockTile setBadgeLabel:nil];
@@ -475,13 +448,28 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
     return YES;
 }
 
-/* openFile [delegate]
- * Called when the user opens a data file associated with Vienna by clicking in the finder or dragging it onto the dock.
- */
--(BOOL)application:(NSApplication *)theApplication openFile:(NSString *)filename
+// Sent when the user 1) opens a file, 2) drops a file or URL onto the app icon
+// and 3) clicks on a feed URL in another app.
+- (void)application:(NSApplication *)application
+           openURLs:(NSArray<NSURL *> *)urls
 {
-	Preferences * prefs = [Preferences standardPreferences];
-	if ([filename.pathExtension isEqualToString:@"viennastyle"]) {
+    for (NSURL *url in urls) {
+        if (url.isFileURL) {
+            [self openFileURL:url];
+        } else {
+            VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
+            viewController.initialURL = url;
+            [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
+        }
+    }
+}
+
+- (void)openFileURL:(NSURL *)url
+{
+    NSString *filename = url.absoluteString;
+    NSString *fileExtension = url.pathExtension;
+	if ([fileExtension isEqualToString:@"viennastyle"]) {
+        Preferences *prefs = Preferences.standardPreferences;
 		NSString * styleName = filename.lastPathComponent.stringByDeletingPathExtension;
 		if (![self installFilename:filename toPath:ArticleStyleLoader.stylesDirectoryURL.path]) {
 			prefs.displayStyle = styleName;
@@ -490,18 +478,16 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 			prefs.displayStyle = styleName;
             runOKAlertPanel(NSLocalizedString(@"Vienna has installed a new style", nil), NSLocalizedString(@"The style \"%@\" has been installed to your Styles folder and added to the Style menu.", nil), styleName);
 		}
-		return YES;
 	}
-	if ([filename.pathExtension isEqualToString:VNAPluginBundleExtension]) {
+	if ([fileExtension isEqualToString:VNAPluginBundleExtension]) {
 		NSString * path = PluginManager.pluginsDirectoryURL.path;
 		if ([self installFilename:filename toPath:path]) {
 			runOKAlertPanel(NSLocalizedString(@"Plugin installed", nil), NSLocalizedString(@"A new plugin has been installed. It is now available from the menu and you can add it to the toolbar.", nil));			
 			NSString * fullPath = [path stringByAppendingPathComponent:filename.lastPathComponent];
             [self.pluginManager loadPlugin:fullPath];
 		}
-		return YES;
 	}
-	if ([filename.pathExtension isEqualToString:@"scpt"]) {
+	if ([fileExtension isEqualToString:@"scpt"]) {
 		NSFileManager *fileManager = NSFileManager.defaultManager;
 		NSURL *scriptsURL = fileManager.vna_applicationScriptsDirectory;
 		if ([self installFilename:filename toPath:scriptsURL.path]) {
@@ -509,9 +495,8 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 				[self initScriptsMenu];
 			}
 		}
-		return YES;
 	}
-	if ([filename.pathExtension isEqualToString:@"opml"]) {
+	if ([fileExtension isEqualToString:@"opml"]) {
         NSAlert *alert = [NSAlert new];
         alert.messageText = NSLocalizedString(@"Import subscriptions from OPML file?", nil);
         alert.informativeText = NSLocalizedString(@"Do you really want to import the subscriptions from the specified OPML file?", nil);
@@ -525,26 +510,8 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 
         if (alertResponse == NSAlertFirstButtonReturn) {
             [Import importFromFile:filename];
-            return YES;
-        } else {
-            return NO;
         }
 	}
-    if ([filename.pathExtension isEqualToString:@"webloc"]) {
-        NSURL* url = [NSURL URLFromInetloc:filename];
-        if (!self.mainWindow.visible) {
-            [self.mainWindow makeKeyAndOrderFront:self];
-        }
-        if (url != nil && !db.readOnly) {
-            VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
-            viewController.initialURL = url;
-            [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
-		    return YES;
-        } else {
-            return NO;
-        }
-    }
-	return NO;
 }
 
 /* installFilename
@@ -656,20 +623,6 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 -(IBAction)reindexDatabase:(id)sender
 {
 	[db reindexDatabase];
-}
-
-/* getUrl
- * Handle http https URL Scheme passed to applicaton
- */
-- (void)getUrl:(NSAppleEventDescriptor *)event
-withReplyEvent:(NSAppleEventDescriptor *)replyEvent
-{
-    NSString *urlStr = [event paramDescriptorForKeyword:keyDirectObject].stringValue;
-    if (urlStr) {
-        VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
-        viewController.initialURL = [NSURL URLWithString:urlStr];
-        [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
-    }
 }
 
 /** openURLsInDefaultBrowser
@@ -1370,15 +1323,6 @@ withReplyEvent:(NSAppleEventDescriptor *)replyEvent
             appStatusItem.button.imagePosition = NSImageLeading;
         }];
     }
-}
-
-/* handleRSSLink
- * Handle feed://<rss> links. If we're already subscribed to the link then make the folder
- * active. Otherwise offer to subscribe to the link.
- */
--(void)handleRSSLink:(NSString *)linkPath
-{
-    [self createSubscriptionInCurrentLocationForUrl:[NSURL URLWithString:linkPath]];
 }
 
 /* handleEditFolder
