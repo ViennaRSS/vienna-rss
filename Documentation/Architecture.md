@@ -82,7 +82,6 @@ The application follows a typical macOS app structure, including:
 Outside of frameworks managed by Swift Package Manager, specialized third-party modules are maintained in the `External` folder:
 *   **`TRVSURLSessionOperation`**: Handles `NSURLSession` into specialized operations.
 *   **`autorevision`**: Utility module for handling version control metadata in builds.
-*   **`NSURL+CaminoExtensions`**: Needed to handle webloc files.
 *   **`DSClickableURLTextField`**: Adds clickable URLs to UI text fields.
 
 ---
