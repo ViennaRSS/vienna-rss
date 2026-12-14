@@ -429,9 +429,6 @@
 				<cocoa key="Folder"/>
 			</parameter>
 		</command>
-		<command name="GetURL" code="GURLGURL" description="Open a URL">
-			<cocoa name="GetURL" class="ViennaScriptCommand"/>
-		</command>
 		<command name="import subscriptions" code="VnnaipSS" description="Imports subscriptions from a file">
 			<cocoa name="ImportSubscriptions"/>
 			<parameter type="text" name="from" code="vflN" description="Specify the name of the file you wish to import">
