@@ -1,5 +1,20 @@
 Vienna ChangeLog File
 =====================
+Vienna 3.11.0 Beta 7
+--------------------
+_released 2026-12-18_
+### 🚲 Changes
+- Add a PDF export menu item
+- Tweak the look of address bar in browser tabs
+- Allow enclosure bar to show truncated filename
+### 🤷🏻 Bugfixes
+- Improve automatic column resizing when using vertical layout
+- Remove buggy "Open URL" script command (users can instead use the standard "open location" script command, with URL being either of the form "feed://..."" or "feed:https://...")
+- Improve compatibility with other common browsers of the handling of metadatas of downloaded files
+- Update demo feeds
+### ⚙️ Internals improvement
+- Modernize method for detecting network changes
+
 Vienna 3.11.0 Beta 6
 --------------------
 _released 2026-10-25_
