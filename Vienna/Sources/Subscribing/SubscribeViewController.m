@@ -41,7 +41,6 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
     IBOutlet NSPopUpButton *feedSource;
     IBOutlet NSButton *subscribeButton;
     IBOutlet NSButton *siteHomePageButton;
-    Database *db;
 }
 
 // MARK: Initialization
@@ -176,7 +175,7 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
     NSAssert(rssFeedURL, @"No valid URL verified to attempt subscription !");
 
     // Check if we have already subscribed to this feed by seeing if a folder exists in the db
-    if ([db folderFromFeedURL:rssFeedURL.absoluteString]) {
+    if ([Database.sharedManager folderFromFeedURL:rssFeedURL.absoluteString]) {
         NSAlert *alert = [[NSAlert alloc] init];
         alert.messageText = NSLocalizedString(@"Error", @"Already subscribed title");
         alert.informativeText = NSLocalizedString(@"You are already subscribed to that feed",
