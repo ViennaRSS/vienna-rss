@@ -2,16 +2,55 @@
 //  SubscriptionModel.m
 //  Vienna
 //
-//  Created by Joshua Pore on 4/10/2014.
-//  Copyright (c) 2014 uk.co.opencommunity. All rights reserved.
+//  Copyright 2014 Joshua Pore; 2021-2023, 2026 Eitot
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//  https://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
 //
 
 #import "SubscriptionModel.h"
 
 #import "Vienna-Swift.h"
 
+NSErrorDomain const VNASubscriptionModelErrorDomain = @"VNASubscriptionModelErrorDomain";
+
+@interface SubscriptionModel ()
+
+@property (nonatomic) NSURLSession *urlSession;
+
+@end
+
 @implementation SubscriptionModel
 
+// MARK: Initialization
+
+- (instancetype)init
+{
+    self = [super init];
+    if (self) {
+        NSURLSessionConfiguration *config =
+            NSURLSessionConfiguration.defaultSessionConfiguration;
+        config.HTTPAdditionalHeaders = @{@"User-Agent": userAgent()};
+        _urlSession = [NSURLSession sessionWithConfiguration:config];
+    }
+    return self;
+}
+
+- (void)dealloc
+{
+    [_urlSession invalidateAndCancel];
+}
+
+// MARK: Public methods
 
 /*!
 * Verifies the specified URL. This is the auto-discovery phase that is described at
@@ -22,19 +61,20 @@
 * page text.
 *
 *  @param rssFeedURL A pointer to the URL to verify
-*
-*  @return A pointer to a verified URL
 */
--(NSURL *)verifiedFeedURLFromURL:(NSURL *)rssFeedURL
+- (void)getVerifiedFeedURLFromURL:(NSURL *)rssFeedURL
+                completionHandler:(VNASubscriptionModelCompletionHandler)completionHandler
 {
     // If the URL starts with feed or ends with a feed extension then we're going
     // assume it's a feed.
     if ([rssFeedURL.scheme isEqualToString:@"feed"]) {
-        return rssFeedURL;
+        completionHandler(rssFeedURL, nil);
+        return;
     }
     
     if ([rssFeedURL.pathExtension isEqualToString:@"rss"] || [rssFeedURL.pathExtension isEqualToString:@"rdf"] || [rssFeedURL.pathExtension isEqualToString:@"xml"]) {
-        return rssFeedURL;
+        completionHandler(rssFeedURL, nil);
+        return;
     }
     
     // OK. Now we're at the point where can't be reasonably sure that
@@ -43,35 +83,60 @@
         rssFeedURL = [NSURL URLWithString:[@"http://" stringByAppendingString:rssFeedURL.absoluteString]];
     }
 
-    __block NSURL * myURL;
-    // semaphore with count equal to zero for synchronizing completion of work
-    dispatch_semaphore_t sema = dispatch_semaphore_create(0);
-    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
-    config.HTTPAdditionalHeaders = @{@"User-Agent": userAgent()};
-    NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
-    NSURLSessionDataTask *task = [session dataTaskWithURL:rssFeedURL
-      completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-        if (error || (((NSHTTPURLResponse *)response).statusCode != 200)) {
-            myURL = rssFeedURL;
-        } else {
-            VNAFeedDiscoverer *discoverer = [[VNAFeedDiscoverer alloc] initWithData:data
-                                                                            baseURL:rssFeedURL];
-            NSArray<VNAFeedURL *> *urls = [discoverer feedURLs];
-            if (urls.count > 0) {
-                myURL = urls.firstObject.absoluteURL;
+    NSURLSessionDataTask *task = [self.urlSession dataTaskWithURL:rssFeedURL
+                                                completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        if (error) {
+            NSError *subscriptionModelError;
+            if (error.code == NSURLErrorCancelled) {
+                subscriptionModelError =
+                    [NSError errorWithDomain:VNASubscriptionModelErrorDomain
+                                        code:VNASubscriptionModelErrorCancelled
+                                    userInfo:nil];
             } else {
-                myURL = rssFeedURL;
+                subscriptionModelError =
+                    [NSError errorWithDomain:VNASubscriptionModelErrorDomain
+                                        code:VNASubscriptionModelErrorURLRequestFailed
+                                    userInfo:@{NSUnderlyingErrorKey: error}];
             }
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completionHandler(nil, subscriptionModelError);
+            });
+            return;
         }
-        // Signal that we are done
-        dispatch_semaphore_signal(sema);
+
+        if (((NSHTTPURLResponse *)response).statusCode != 200) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completionHandler(rssFeedURL, error);
+            });
+            return;
+        }
+
+        VNAFeedDiscoverer *discoverer = [[VNAFeedDiscoverer alloc] initWithData:data
+                                                                        baseURL:rssFeedURL];
+        NSArray<VNAFeedURL *> *urls = [discoverer feedURLs];
+        if (urls.count > 0) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completionHandler(urls.firstObject.absoluteURL, nil);
+            });
+        } else {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                // TODO: Handle VNASubscriptionModelErrorNoFeedURLFound
+                // TODO: Validate RSS/Atom/JSON data too
+                completionHandler(rssFeedURL, nil);
+            });
+        }
     }];
     [task resume];
-    [session finishTasksAndInvalidate];
-    // Now we wait until the task response block will send a signal
-    dispatch_semaphore_wait(sema, DISPATCH_TIME_FOREVER);
-    return myURL;
 }
 
+- (void)cancelAllTasks
+{
+    [self.urlSession
+        getAllTasksWithCompletionHandler:^(NSArray<__kindof NSURLSessionTask *> *tasks) {
+            for (NSURLSessionTask *task in tasks) {
+                [task cancel];
+            }
+        }];
+}
 
 @end

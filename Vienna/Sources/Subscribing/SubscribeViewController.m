@@ -32,20 +32,38 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 
 @interface VNASubscribeViewController ()
 
+@property (nonatomic) SubscriptionModel *subscriptionModel;
+
 @property (weak, nonatomic) NSMenuItem *webPageMenuItem;
 @property (weak, nonatomic) NSMenuItem *localFileMenuItem;
+
+@property (weak, nonatomic) IBOutlet NSTextField *feedSourceTextField;
+@property (weak, nonatomic) IBOutlet NSProgressIndicator *progressIndicator;
 
 @end
 
 @implementation VNASubscribeViewController {
     IBOutlet NSTextField *linkTitle;
-    IBOutlet NSTextField *feedURL;
     IBOutlet NSPopUpButton *feedSource;
     IBOutlet NSButton *subscribeButton;
     IBOutlet NSButton *siteHomePageButton;
 }
 
 // MARK: Initialization
+
+- (nullable instancetype)initWithCoder:(NSCoder *)coder
+{
+    self = [super initWithCoder:coder];
+    if (self) {
+        _subscriptionModel = [[SubscriptionModel alloc] init];
+    }
+    return self;
+}
+
+- (void)dealloc
+{
+    [_subscriptionModel cancelAllTasks];
+}
 
 + (VNASubscribeViewController *)instantiateFromStoryboard
 {
@@ -93,7 +111,7 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
         }
     }
 
-    feedURL.delegate = self;
+    self.feedSourceTextField.delegate = self;
 }
 
 - (void)viewWillAppear
@@ -129,18 +147,18 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
     }
     // populate the sheet's text field for URL
     if (candidateURL) {
-        feedURL.stringValue = candidateURL;
+        self.feedSourceTextField.stringValue = candidateURL;
     } else {
-        feedURL.stringValue = @"";
+        self.feedSourceTextField.stringValue = @"";
     }
     if (fromClipboard) {
-        [feedURL selectText:self];
+        [self.feedSourceTextField selectText:self];
     }
 
     [self enableSubscribeButton];
     [self setLinkTitle];
 
-    [self.view.window makeFirstResponder:feedURL];
+    [self.view.window makeFirstResponder:self.feedSourceTextField];
 }
 
 // MARK: Subscribing
@@ -148,7 +166,9 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 // Handle the URL subscription button.
 - (IBAction)doSubscribe:(id)sender
 {
-    NSString *feedURLString = feedURL.stringValue.vna_trimmed;
+    self.feedSourceTextField.enabled = NO;
+
+    NSString *feedURLString = self.feedSourceTextField.stringValue.vna_trimmed;
     // Replace feed:// with http:// if necessary
     if ([feedURLString hasPrefix:@"feed://"]) {
         feedURLString = [NSString stringWithFormat:@"http://%@",
@@ -173,28 +193,65 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 
     // Validate the subscription, possibly replacing the feedURLString with a real one if
     // it originally pointed to a web page.
-    rssFeedURL = [[[SubscriptionModel alloc] init] verifiedFeedURLFromURL:rssFeedURL];
-    NSAssert(rssFeedURL, @"No valid URL verified to attempt subscription !");
+    [self.progressIndicator startAnimation:nil];
+    [self.subscriptionModel getVerifiedFeedURLFromURL:rssFeedURL
+                                    completionHandler:^(NSURL * _Nullable url, NSError * _Nullable error) {
+        [self.progressIndicator stopAnimation:nil];
 
-    // Check if we have already subscribed to this feed by seeing if a folder exists in the db
-    if ([Database.sharedManager folderFromFeedURL:rssFeedURL.absoluteString]) {
-        NSAlert *alert = [[NSAlert alloc] init];
-        alert.messageText = NSLocalizedString(@"Error", @"Already subscribed title");
-        alert.informativeText = NSLocalizedString(@"You are already subscribed to that feed",
-                                                  @"You are already subscribed to that feed");
-        [alert runModal];
-    }
+        if (error && error.code == VNASubscriptionModelErrorCancelled) {
+            self.feedSourceTextField.enabled = YES;
+            return;
+        }
 
-    NSInteger groupFolderID = self.request.groupFolder ? self.request.groupFolder.itemId : -1;
-    NSInteger siblingFolderID = self.request.siblingFolder ? self.request.siblingFolder.itemId : -1;
+        // TODO: Implement this error
+        if (error && error.code == VNASubscriptionModelErrorNoFeedURLFound) {
+            NSAlert *alert = [[NSAlert alloc] init];
+            alert.messageText = NSLocalizedString(
+                @"Vienna could not retrieve any feeds from this URL.",
+                @"Message text of an alert");
+            alert.informativeText = NSLocalizedString(
+                @"The URL may either be an invalid feed URL or the webpage does not link to any feeds.",
+                @"Informative text of an alert");
+            [alert runModal];
+            self.feedSourceTextField.enabled = YES;
+            return;
+        }
 
-    // call the controller to create the new subscription
-    // or select the existing one if it already exists
-    [APPCONTROLLER createNewSubscription:rssFeedURL.absoluteString
-                             underFolder:groupFolderID
-                              afterChild:siblingFolderID];
+        if (error && error.code == VNASubscriptionModelErrorURLRequestFailed) {
+            NSError *underlyingError = error.userInfo[NSUnderlyingErrorKey];
+            [self presentError:underlyingError];
+            self.feedSourceTextField.enabled = YES;
+            return;
+        }
 
-    // Close the window
+        // Check if we have already subscribed to this feed by seeing if a folder exists in the db
+        if ([Database.sharedManager folderFromFeedURL:url.absoluteString]) {
+            NSAlert *alert = [[NSAlert alloc] init];
+            alert.messageText = NSLocalizedString(
+                @"You are already subscribed to that feed",
+                @"Message text of an alert");
+            [alert runModal];
+            self.feedSourceTextField.enabled = YES;
+            return;
+        }
+
+        NSInteger groupFolderID = self.request.groupFolder ? self.request.groupFolder.itemId : -1;
+        NSInteger siblingFolderID = self.request.siblingFolder ? self.request.siblingFolder.itemId : -1;
+
+        // call the controller to create the new subscription
+        // or select the existing one if it already exists
+        [APPCONTROLLER createNewSubscription:url.absoluteString
+                                 underFolder:groupFolderID
+                                  afterChild:siblingFolderID];
+
+        // Close the window
+        [self dismissController:sender];
+    }];
+}
+
+- (IBAction)cancel:(NSButton *)sender
+{
+    [self.subscriptionModel cancelAllTasks];
     [self dismissController:sender];
 }
 
@@ -242,7 +299,7 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 // string in the input fields.
 - (void)enableSubscribeButton
 {
-    NSString *feedURLString = feedURL.stringValue;
+    NSString *feedURLString = self.feedSourceTextField.stringValue;
     subscribeButton.enabled = !feedURLString.vna_isBlank;
 }
 
@@ -250,7 +307,7 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 
 - (void)controlTextDidChange:(NSNotification *)obj
 {
-    if ([obj.object isEqual:feedURL]) {
+    if ([obj.object isEqual:self.feedSourceTextField]) {
         [self enableSubscribeButton];
     }
 }

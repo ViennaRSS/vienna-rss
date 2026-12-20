@@ -34,7 +34,7 @@ class SubscriptionModelTests: XCTestCase {
         try super.tearDownWithError()
     }
 
-    func testVerificationOfCompleteFileURLs() {
+    func testVerificationOfCompleteFileURLs() async throws {
         // Test that when passed a complete file URL, the verification doesn't change the original
         guard let unverifiedURL = URL(string: "file:///Users/test/test.xml"),
               let expectedURL = URL(string: "file:///Users/test/test.xml") else {
@@ -42,10 +42,11 @@ class SubscriptionModelTests: XCTestCase {
             fatalError("cannot happen")
         }
 
-        XCTAssertEqual(expectedURL, subscriptionModel?.verifiedFeedURL(from: unverifiedURL))
+        let verifiedURL = try await subscriptionModel?.verifiedFeedURL(from: unverifiedURL)
+        XCTAssertEqual(expectedURL, verifiedURL)
     }
 
-    func testVerificationOfCompleteWebURLs() {
+    func testVerificationOfCompleteWebURLs() async throws {
         // Test that then passed a complete web URL to an rss feed, the verification doesn't change the original
         guard let subscriptionModel = subscriptionModel,
               let unverifiedURL = URL(string: "https://www.vienna-rss.com/feed.xml"),
@@ -54,20 +55,21 @@ class SubscriptionModelTests: XCTestCase {
             fatalError("cannot happen")
         }
 
-        XCTAssertEqual(expectedURL, subscriptionModel.verifiedFeedURL(from: unverifiedURL))
+        let verifiedURL = try await subscriptionModel.verifiedFeedURL(from: unverifiedURL)
+        XCTAssertEqual(expectedURL, verifiedURL)
     }
 
-    func testVerificationOfIncompleteWebURLs() {
+    func testVerificationOfIncompleteWebURLs() async throws {
         // Test that when passed a URL without an rss feed in the path component and without a scheme
         // that the returned URL is correct
         guard let subscriptionModel = subscriptionModel,
               let unverifiedURL = URL(string: "www.vienna-rss.com"),
-              let expectedURL = URL(string: "https://www.vienna-rss.com/feed.xml"),
-              let verifiedURL = subscriptionModel.verifiedFeedURL(from: unverifiedURL) else {
+              let expectedURL = URL(string: "https://www.vienna-rss.com/feed.xml") else {
             XCTAssertTrue(false)
             fatalError("cannot happen")
         }
 
+        let verifiedURL = try await subscriptionModel.verifiedFeedURL(from: unverifiedURL)
         XCTAssertEqual(expectedURL, verifiedURL)
     }
 }

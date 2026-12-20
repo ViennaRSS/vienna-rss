@@ -24543,6 +24543,9 @@
         }
       }
     },
+    "The URL may either be an invalid feed URL or the webpage does not link to any feeds." : {
+      "comment" : "Informative text of an alert"
+    },
     "There are deleted articles in the trash. Would you like to empty the trash before quitting?" : {
       "comment" : "Message text of an alert",
       "localizations" : {
@@ -26167,6 +26170,9 @@
         }
       }
     },
+    "Vienna could not retrieve any feeds from this URL." : {
+      "comment" : "Message text of an alert"
+    },
     "Vienna has installed a new style" : {
       "localizations" : {
         "cs" : {
@@ -26592,7 +26598,7 @@
       }
     },
     "You are already subscribed to that feed" : {
-      "comment" : "You are already subscribed to that feed",
+      "comment" : "Message text of an alert",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
