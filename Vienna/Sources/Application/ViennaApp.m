@@ -32,6 +32,8 @@
 #import "Article.h"
 #import "Database.h"
 #import "StringExtensions.h"
+#import "SubscriptionEditing.h"
+#import "SubscriptionRequest.h"
 #import "Vienna-Swift.h"
 
 @interface ViennaApp ()
@@ -200,9 +202,13 @@
 	NSDictionary * args = cmd.evaluatedArguments;
 	Folder * folder = args[@"UnderFolder"];
 
-	NSInteger parentId = folder ? ((folder.type == VNAFolderTypeGroup) ? folder.itemId : folder.parentId) : VNAFolderTypeRoot;
-
-	[(AppController*)self.delegate createNewSubscription:args[@"URL"] underFolder:parentId afterChild:-1];
+    NSURL *url = [NSURL URLWithString:args[@"URL"]];
+    if (folder && folder.type != VNAFolderTypeGroup) {
+        folder = [Database.sharedManager folderFromID:folder.parentId];
+    }
+    VNASubscriptionRequest *request = [VNASubscriptionRequest requestWithURL:url];
+    request.groupFolder = folder;
+    [self.subscriptionEditing addSubscriptionForRequest:request];
 	return nil;
 }
 

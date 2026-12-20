@@ -32,7 +32,8 @@
 #import "Database.h"
 #import "TreeNode.h"
 #import "Folder.h"
-#import "SubscriptionModel.h"
+#import "SubscriptionEditing.h"
+#import "SubscriptionRequest.h"
 #import "Vienna-Swift.h"
 
 NSString * const MAPref_FeedListSizeMode = @"FeedListSizeMode";
@@ -1194,10 +1195,16 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
         // This is possibly a URL that we'll handle as a potential feed subscription. It's
         // not our call to make though.
         NSURL *targetURL = [NSURL URLWithString:[pb stringForType:type]];
-        targetURL = [[[SubscriptionModel alloc] init] verifiedFeedURLFromURL:targetURL];
-        NSInteger predecessorId = (childIndex > 0) ? [node childByIndex:(childIndex - 1)].nodeId : 0;
-        [APPCONTROLLER createNewSubscription:targetURL.absoluteString underFolder:parentId afterChild:predecessorId];
-        return YES;
+        if (targetURL) {
+            Folder *sibling = (childIndex > 0) ? [node childByIndex:childIndex - 1].folder : nil;
+            VNASubscriptionRequest *request = [VNASubscriptionRequest requestWithURL:targetURL];
+            request.groupFolder = node.folder;
+            request.siblingFolder = sibling;
+            [self.subscriptionEditing addSubscriptionForRequest:request];
+            return YES;
+        } else {
+            return NO;
+        }
     }
     if ([type isEqualToString:VNAPasteboardTypeFolderList]) {
         // This is an internal drag
@@ -1245,46 +1252,20 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
     }
     if ([type isEqualToString:VNAPasteboardTypeWebURLsWithTitles]) {
         // This is the legacy array of URLs / array of titles exported by Safari ("WebURLsWithTitlesPboardType")
-        Database *dbManager = [Database sharedManager];
         NSArray *webURLsWithTitles = [pb propertyListForType:type];
-        NSArray *arrayOfURLs = webURLsWithTitles[0];
-        NSArray *arrayOfTitles = webURLsWithTitles[1];
-        NSInteger count = arrayOfURLs.count;
-        NSInteger index;
-
-        __block NSInteger folderToSelect = -1;
-        for (index = 0; index < count; ++index) {
-            NSString *feedTitle = arrayOfTitles[index];
+        NSArray *arrayOfURLs = webURLsWithTitles.firstObject;
+        NSUInteger count = arrayOfURLs.count;
+        for (NSUInteger index = 0; index < count; ++index) {
             NSString *feedURL = arrayOfURLs[index];
             NSURL *targetURL = [NSURL URLWithString:feedURL];
-            targetURL = [[[SubscriptionModel alloc] init] verifiedFeedURLFromURL:targetURL];
-            if (targetURL.scheme && [targetURL.scheme isEqualToString:@"feed"]) {
-                feedURL = [NSString stringWithFormat:@"http:%@", targetURL.resourceSpecifier];
-                targetURL = [NSURL URLWithString:feedURL];
-            } else {
-                feedURL = targetURL.absoluteString;
-            }
-
-            if (targetURL && ![dbManager folderFromFeedURL:feedURL]) {
-                NSInteger predecessorId = (childIndex > 0) ? [node childByIndex:(childIndex - 1)].nodeId : 0;
-                NSInteger newFolderId = [dbManager addRSSFolder:feedTitle underParent:parentId afterChild:predecessorId subscriptionURL:feedURL];
-                if (newFolderId > 0) {
-                    folderToSelect = newFolderId;
-                }
-                ++childIndex;
+            if (targetURL) {
+                Folder *sibling = (childIndex > 0) ? [node childByIndex:(childIndex - 1)].folder : nil;
+                VNASubscriptionRequest *request = [VNASubscriptionRequest requestWithURL:targetURL];
+                request.groupFolder = node.folder;
+                request.siblingFolder = sibling;
+                [self.subscriptionEditing addSubscriptionForRequest:request];
             }
         }
-
-        // If parent was a group, expand it now
-        if (parentId != VNAFolderTypeRoot) {
-            [self.outlineView expandItem:[self.rootNode nodeFromID:parentId]];
-        }
-
-        // Select a new folder
-        if (folderToSelect > 0) {
-            [self selectFolder:folderToSelect];
-        }
-
         return YES;
     }
     return NO;

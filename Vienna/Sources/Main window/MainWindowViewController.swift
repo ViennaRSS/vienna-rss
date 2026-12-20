@@ -31,6 +31,8 @@ final class MainWindowViewController: NSViewController {
     @IBOutlet private(set) var statusBar: DisclosureView!
     @IBOutlet private(set) var statusLabel: NSTextField!
 
+    // MARK: Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -60,9 +62,37 @@ final class MainWindowViewController: NSViewController {
         let destinationController = segue.destinationController
         if let foldersTree = destinationController as? FoldersTree {
             self.foldersTree = foldersTree
+            foldersTree.subscriptionEditing = self
         } else if let browser = destinationController as? TabbedBrowserViewController {
             self.browser = browser
+            (browser as any RSSSource).rssSubscriber = self
         }
     }
 
+    // MARK: Actions
+
+    // This action is also defined in AppController. If this view controller is
+    // in the responder chain, i.e. visible, it will handle the action instead.
+    @IBAction private func newSubscription(_ sender: Any?) {
+        presentSubscribeViewController()
+    }
+
+    // MARK: Private methods
+
+    private func presentSubscribeViewController(
+        request: SubscriptionRequest? = nil
+    ) {
+        let viewController = SubscribeViewController.instantiateFromStoryboard()
+        viewController.request = request
+        self.presentAsSheet(viewController)
+    }
+}
+
+// MARK: - SubscriptionEditing
+
+extension MainWindowViewController: SubscriptionEditing {
+
+    func addSubscription(for request: SubscriptionRequest) {
+        presentSubscribeViewController(request: request)
+    }
 }

@@ -79,10 +79,10 @@ class TabbedBrowserViewController: NSViewController, RSSSource {
         tabView?.numberOfTabViewItems ?? 0
     }
 
-    weak var rssSubscriber: (any RSSSubscriber)? {
+    weak var rssSubscriber: (any SubscriptionEditing)? {
         didSet {
             for source in tabView?.tabViewItems ?? [] {
-                (source as? any RSSSource)?.rssSubscriber = self.rssSubscriber
+                (source as? any RSSSource)?.rssSubscriber = rssSubscriber
             }
         }
     }
@@ -155,7 +155,7 @@ extension TabbedBrowserViewController: Browser {
     }
 
     private func initNewTab(_ newTab: BrowserTab, _ url: URL?, _ load: Bool, _ inBackground: Bool, insertAt index: Int? = nil) -> any Tab {
-        newTab.rssSubscriber = self.rssSubscriber
+        newTab.rssSubscriber = rssSubscriber
 
         let newTabViewItem = TitleChangingTabViewItem(viewController: newTab)
         newTabViewItem.hasCloseButton = true

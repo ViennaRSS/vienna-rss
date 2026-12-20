@@ -51,7 +51,8 @@
 #import "Field.h"
 #import "Folder.h"
 #import "SubscribeViewController.h"
-#import "SubscriptionModel.h"
+#import "SubscriptionEditing.h"
+#import "SubscriptionRequest.h"
 #import "Vienna-Swift.h"
 #import "GeneratedAssetSymbols.h"
 
@@ -61,7 +62,7 @@ static NSStoryboardSegueIdentifier const VNAOrderFrontActivityPanelSegueIdentifi
 
 static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 
-@interface AppController () <InfoPanelControllerDelegate, ActivityPanelControllerDelegate, NSMenuItemValidation, NSToolbarItemValidation>
+@interface AppController () <InfoPanelControllerDelegate, ActivityPanelControllerDelegate, NSMenuItemValidation, NSToolbarItemValidation, VNASubscriptionEditing>
 
 -(void)installScriptsFolderWatcher;
 -(void)handleTabChange:(NSNotification *)nc;
@@ -221,6 +222,8 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 
     self.foldersTree = self.mainWindowController.foldersTree;
     self.foldersTree.controller = self;
+
+    ((ViennaApp *)NSApp).subscriptionEditing = self;
 
     self.articleController = self.mainWindowController.articleController;
     self.articleController.foldersTree = self.foldersTree;
@@ -457,9 +460,8 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
         if (url.isFileURL) {
             [self openFileURL:url];
         } else {
-            VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
-            viewController.initialURL = url;
-            [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
+            VNASubscriptionRequest *request = [VNASubscriptionRequest requestWithURL:url];
+            [self presentSubscribeSheetWithRequest:request];
         }
     }
 }
@@ -1801,16 +1803,11 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
     }
 }
 
--(void)createSubscriptionInCurrentLocationForUrl:(NSURL *)url {
-    NSInteger currentFolderId = self.foldersTree.actualSelection;
-    NSInteger parentFolderId = self.foldersTree.groupParentSelection;
-    Folder * currentFolder = [db folderFromID:currentFolderId];
-    if (parentFolderId == VNAFolderTypeRoot && currentFolder.type != VNAFolderTypeRSS && currentFolder.type != VNAFolderTypeOpenReader) {
-        currentFolderId = -1;
-    }
-    SubscriptionModel *subscription = [[SubscriptionModel alloc] init];
-    NSString * verifiedURLString = [subscription verifiedFeedURLFromURL:url].absoluteString;
-    [self createNewSubscription:verifiedURLString underFolder:parentFolderId afterChild:currentFolderId];
+- (void)presentSubscribeSheetWithRequest:(nullable VNASubscriptionRequest *)request
+{
+    VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
+    viewController.request = request;
+    [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
 }
 
 /* createNewSubscription
@@ -1818,6 +1815,17 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
  */
 -(void)createNewSubscription:(NSString *)urlString underFolder:(NSInteger)parentId afterChild:(NSInteger)predecessorId
 {
+    if (parentId == -1) {
+        parentId = self.foldersTree.groupParentSelection;
+    }
+    if (predecessorId == -1) {
+        predecessorId = self.foldersTree.actualSelection;
+    }
+    Folder *currentFolder = [db folderFromID:predecessorId];
+    if (parentId == VNAFolderTypeRoot && currentFolder.type != VNAFolderTypeRSS && currentFolder.type != VNAFolderTypeOpenReader) {
+        predecessorId = -1;
+    }
+
 	// Replace feed:// with http:// if necessary
 	if ([urlString hasPrefix:@"feed://"]) {
 		urlString = [NSString stringWithFormat:@"http://%@", [urlString substringFromIndex:7]];
@@ -1866,8 +1874,7 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
     }
 
     [self showMainWindow:self];
-    VNASubscribeViewController *viewController = [VNASubscribeViewController instantiateFromStoryboard];
-    [self.mainWindow.contentViewController presentViewControllerAsSheet:viewController];
+    [self presentSubscribeSheetWithRequest:nil];
 }
 
 /* newSmartFolder
@@ -2599,7 +2606,7 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 	}
 
 	if (theAction == @selector(newSubscription:)) {
-		*validateFlag = !db.readOnly && isMainWindowVisible;
+		*validateFlag = !db.readOnly && !self.mainWindow.attachedSheet;
 		return YES;
 	}
 	if (theAction == @selector(newSmartFolder:)) {
@@ -2860,6 +2867,13 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
         ActivityPanelController *activityPanelController = segue.destinationController;
         activityPanelController.delegate = self;
     }
+}
+
+// MARK: - VNASubscriptionEditing
+
+- (void)addSubscriptionForRequest:(VNASubscriptionRequest *)request
+{
+    [self presentSubscribeSheetWithRequest:request];
 }
 
 #pragma mark Dealloc

@@ -2,7 +2,7 @@
 //  SubscribeViewController.m
 //  Vienna
 //
-//  Copyright 2004-2005 Steve Palmer, 2024 Eitot
+//  Copyright 2004-2005 Steve Palmer; 2024-2026 Eitot
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -22,9 +22,11 @@
 #import "AppController.h"
 #import "Database.h"
 #import "FeedSourcePlugin.h"
+#import "Folder.h"
 #import "PluginManager.h"
 #import "StringExtensions.h"
 #import "SubscriptionModel.h"
+#import "SubscriptionRequest.h"
 
 static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 
@@ -100,7 +102,7 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 
     // Look on the pasteboard to see if there's an http:// url and, if so, prime the
     // URL field with it. A handy shortcut.
-    NSString *candidateURL = self.initialURL.absoluteString;
+    NSString *candidateURL = self.request.url.absoluteString;
     BOOL fromClipboard = NO;
     if (!candidateURL) {
         NSData *pboardData = [NSPasteboard.generalPasteboard dataForType:NSPasteboardTypeString];
@@ -183,9 +185,14 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
         [alert runModal];
     }
 
+    NSInteger groupFolderID = self.request.groupFolder ? self.request.groupFolder.itemId : -1;
+    NSInteger siblingFolderID = self.request.siblingFolder ? self.request.siblingFolder.itemId : -1;
+
     // call the controller to create the new subscription
     // or select the existing one if it already exists
-    [APPCONTROLLER createSubscriptionInCurrentLocationForUrl:rssFeedURL];
+    [APPCONTROLLER createNewSubscription:rssFeedURL.absoluteString
+                             underFolder:groupFolderID
+                              afterChild:siblingFolderID];
 
     // Close the window
     [self dismissController:sender];

@@ -2,7 +2,7 @@
 //  SubscribeViewController.h
 //  Vienna
 //
-//  Copyright 2004-2005 Steve Palmer, 2024 Eitot
+//  Copyright 2004-2005 Steve Palmer; 2024-2026 Eitot
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -19,6 +19,8 @@
 
 @import Cocoa;
 
+@class VNASubscriptionRequest;
+
 NS_ASSUME_NONNULL_BEGIN
 
 // When this view controller is presented via -presentViewControllerAsSheet: or
@@ -29,9 +31,9 @@ NS_SWIFT_NAME(SubscribeViewController)
 
 + (VNASubscribeViewController *)instantiateFromStoryboard;
 
-/// This URL will be the initial value of the text field. Setting it while the
-/// view is presented won't have any effect.
-@property (nullable, nonatomic) NSURL *initialURL;
+/// The request's data will be displayed when the view controller is presented.
+/// - Important: Setting this while the view is presented won't have any effect.
+@property (nullable, nonatomic) VNASubscriptionRequest *request;
 
 @end
 
