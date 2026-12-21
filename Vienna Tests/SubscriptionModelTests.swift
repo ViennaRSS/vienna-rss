@@ -68,6 +68,6 @@ class SubscriptionModelTests: XCTestCase {
             fatalError("cannot happen")
         }
 
-        XCTAssertTrue(expectedURL.isEquivalent(verifiedURL))
+        XCTAssertEqual(expectedURL, verifiedURL)
     }
 }
