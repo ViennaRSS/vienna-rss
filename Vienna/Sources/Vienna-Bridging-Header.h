@@ -8,6 +8,7 @@
 #import "DisclosureView.h"
 #import "Feed.h"
 #import "FeedItem.h"
+#import "FeedURL.h"
 #import "FoldersTree.h"
 #import "HelperFunctions.h"
 #import "NSFileManager+Paths.h"

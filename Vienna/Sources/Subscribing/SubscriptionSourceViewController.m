@@ -22,6 +22,7 @@
 #import "AppController.h"
 #import "Database.h"
 #import "FeedSourcePlugin.h"
+#import "FeedURL.h"
 #import "PluginManager.h"
 #import "StringExtensions.h"
 #import "SubscriptionModel.h"
@@ -190,7 +191,7 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
     // it originally pointed to a web page.
     [self.progressIndicator startAnimation:nil];
     [self.subscriptionModel getVerifiedFeedURLFromURL:rssFeedURL
-                                    completionHandler:^(NSURL * _Nullable url, NSError * _Nullable error) {
+                                    completionHandler:^(VNAFeedURL * _Nullable feedURL, NSError * _Nullable error) {
         [self.progressIndicator stopAnimation:nil];
 
         if (error && error.code == VNASubscriptionModelErrorCancelled) {
@@ -220,7 +221,7 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
         }
 
         // Check if we have already subscribed to this feed by seeing if a folder exists in the db
-        if ([Database.sharedManager folderFromFeedURL:url.absoluteString]) {
+        if ([Database.sharedManager folderFromFeedURL:feedURL.absoluteURL.absoluteString]) {
             NSAlert *alert = [[NSAlert alloc] init];
             alert.messageText = NSLocalizedString(
                 @"You are already subscribed to that feed",
@@ -231,7 +232,7 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
         }
 
         [self.delegate subscriptionSourceViewController:self
-                                   didFinishWithFeedURL:url];
+                                   didFinishWithFeedURL:feedURL];
     }];
 }
 

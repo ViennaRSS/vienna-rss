@@ -19,6 +19,7 @@
 
 @import Cocoa;
 
+@class VNAFeedURL;
 @protocol VNASubscriptionSourceViewControllerDelegate;
 
 NS_ASSUME_NONNULL_BEGIN
@@ -45,7 +46,7 @@ extern NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerScen
 @protocol VNASubscriptionSourceViewControllerDelegate <NSObject>
 
 - (void)subscriptionSourceViewController:(VNASubscriptionSourceViewController *)viewController
-                    didFinishWithFeedURL:(NSURL *)feedURL;
+                    didFinishWithFeedURL:(VNAFeedURL *)feedURL;
 
 - (void)subscriptionSourceViewControllerDidCancel:(VNASubscriptionSourceViewController *)viewController;
 

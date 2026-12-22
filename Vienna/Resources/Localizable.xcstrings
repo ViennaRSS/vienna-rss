@@ -3131,6 +3131,7 @@
       }
     },
     "A folder with that name already exists" : {
+      "comment" : "Message text of an alert",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

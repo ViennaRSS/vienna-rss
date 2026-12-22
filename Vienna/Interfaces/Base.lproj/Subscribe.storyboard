@@ -24,11 +24,11 @@
             <objects>
                 <viewController storyboardIdentifier="SubscriptionSourceViewController" id="2KB-Uw-ELh" customClass="VNASubscriptionSourceViewController" sceneMemberID="viewController">
                     <view key="view" id="MMC-oA-yLt">
-                        <rect key="frame" x="0.0" y="0.0" width="450" height="281"/>
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="269"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="wJ5-4V-x2L">
-                                <rect key="frame" x="18" y="245" width="414" height="16"/>
+                                <rect key="frame" x="18" y="233" width="414" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Create a new subscription" id="GUd-jl-hft">
                                     <font key="font" metaFont="systemBold"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -36,7 +36,7 @@
                                 </textFieldCell>
                             </textField>
                             <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="vx6-mg-hVs">
-                                <rect key="frame" x="18" y="211" width="414" height="26"/>
+                                <rect key="frame" x="18" y="199" width="414" height="26"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" id="3iY-uG-Ohs">
                                     <font key="font" metaFont="label"/>
                                     <string key="title">Enter the link for the news feed below. Or choose from the Source list to enter a shortcut name for the news feed provided by the source.</string>
@@ -45,7 +45,7 @@
                                 </textFieldCell>
                             </textField>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="180" translatesAutoresizingMaskIntoConstraints="NO" id="i4P-xu-JjH">
-                                <rect key="frame" x="18" y="185" width="51" height="16"/>
+                                <rect key="frame" x="18" y="161" width="51" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Source:" id="Ecq-9m-Kje">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -53,7 +53,7 @@
                                 </textFieldCell>
                             </textField>
                             <popUpButton horizontalHuggingPriority="750" verticalHuggingPriority="750" placeholderIntrinsicWidth="120" placeholderIntrinsicHeight="21" translatesAutoresizingMaskIntoConstraints="NO" id="lXT-vq-Ssg">
-                                <rect key="frame" x="72" y="178" width="127" height="26"/>
+                                <rect key="frame" x="72" y="154" width="127" height="26"/>
                                 <popUpButtonCell key="cell" type="push" bezelStyle="rounded" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="V9V-Ul-uOY">
                                     <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="message"/>
@@ -64,7 +64,7 @@
                                 </connections>
                             </popUpButton>
                             <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6aY-RP-CRz">
-                                <rect key="frame" x="204" y="178" width="25" height="25"/>
+                                <rect key="frame" x="204" y="154" width="25" height="25"/>
                                 <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="D0K-xm-FNa">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -74,7 +74,7 @@
                                 </connections>
                             </button>
                             <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="J5Q-6e-7F2">
-                                <rect key="frame" x="18" y="158" width="414" height="16"/>
+                                <rect key="frame" x="18" y="134" width="414" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="URL:" id="tVY-u7-siT">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -82,7 +82,7 @@
                                 </textFieldCell>
                             </textField>
                             <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="NKn-AF-nJ0">
-                                <rect key="frame" x="20" y="84" width="410" height="66"/>
+                                <rect key="frame" x="20" y="60" width="410" height="66"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="66" id="BdL-Sn-VWW"/>
                                     <constraint firstAttribute="height" relation="lessThanOrEqual" constant="198" id="sqG-E7-3Bz"/>
@@ -93,17 +93,6 @@
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="f2y-cx-rCu">
-                                <rect key="frame" x="18" y="59" width="412" height="18"/>
-                                <buttonCell key="cell" type="check" title="Subscribe in Open Reader" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="aRg-GQ-OaB">
-                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <binding destination="HED-8f-4GH" name="enabled" keyPath="values.SyncGoogleReader" id="c5D-Pq-unH"/>
-                                    <binding destination="HED-8f-4GH" name="value" keyPath="values.GoogleNewSubscription" id="bNx-e8-hZV"/>
-                                </connections>
-                            </button>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1d2-WD-CbX">
                                 <rect key="frame" x="13" y="13" width="76" height="32"/>
                                 <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="bOV-Ki-w44">
@@ -118,11 +107,11 @@ Gw
                                 </connections>
                             </button>
                             <progressIndicator wantsLayer="YES" displayedWhenStopped="NO" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="9CL-zi-ldw">
-                                <rect key="frame" x="325" y="22" width="16" height="16"/>
+                                <rect key="frame" x="331" y="22" width="16" height="16"/>
                             </progressIndicator>
-                            <button tag="100" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="4gd-is-33z">
-                                <rect key="frame" x="342" y="13" width="95" height="32"/>
-                                <buttonCell key="cell" type="push" title="Subscribe" bezelStyle="rounded" alignment="center" borderStyle="border" tag="100" inset="2" id="E4e-yE-wwv">
+                            <button tag="100" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="QuQ-nh-u21">
+                                <rect key="frame" x="348" y="13" width="89" height="32"/>
+                                <buttonCell key="cell" type="push" title="Continue" bezelStyle="rounded" alignment="center" borderStyle="border" tag="100" inset="2" id="VGD-zR-CbG">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                     <string key="keyEquivalent" base64-UTF8="YES">
@@ -130,40 +119,37 @@ DQ
 </string>
                                 </buttonCell>
                                 <connections>
-                                    <action selector="doSubscribe:" target="2KB-Uw-ELh" id="fZZ-yR-QPQ"/>
+                                    <action selector="doSubscribe:" target="2KB-Uw-ELh" id="oUy-Gv-YsW"/>
                                 </connections>
                             </button>
                         </subviews>
                         <constraints>
                             <constraint firstItem="1d2-WD-CbX" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="0kO-Py-z8f"/>
                             <constraint firstItem="9CL-zi-ldw" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="1d2-WD-CbX" secondAttribute="trailing" constant="8" symbolic="YES" id="0z4-BP-BVG"/>
-                            <constraint firstItem="f2y-cx-rCu" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="2Kj-A3-WUE"/>
                             <constraint firstAttribute="trailing" secondItem="vx6-mg-hVs" secondAttribute="trailing" constant="20" symbolic="YES" id="2S6-4n-ds1"/>
                             <constraint firstItem="vx6-mg-hVs" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="2yn-r3-8PZ"/>
                             <constraint firstItem="wJ5-4V-x2L" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="6YX-py-5vc"/>
                             <constraint firstItem="NKn-AF-nJ0" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="6le-DZ-pxO"/>
                             <constraint firstAttribute="trailing" secondItem="NKn-AF-nJ0" secondAttribute="trailing" constant="20" symbolic="YES" id="7Pn-2e-3fy"/>
-                            <constraint firstAttribute="bottom" secondItem="4gd-is-33z" secondAttribute="bottom" constant="20" symbolic="YES" id="Cji-jC-95u"/>
-                            <constraint firstItem="4gd-is-33z" firstAttribute="baseline" secondItem="1d2-WD-CbX" secondAttribute="baseline" id="HYR-am-8sz"/>
-                            <constraint firstItem="lXT-vq-Ssg" firstAttribute="top" secondItem="vx6-mg-hVs" secondAttribute="bottom" constant="8" symbolic="YES" id="Iie-gm-hNg"/>
-                            <constraint firstAttribute="trailing" secondItem="4gd-is-33z" secondAttribute="trailing" constant="20" symbolic="YES" id="O6z-Fe-rDo"/>
+                            <constraint firstAttribute="bottom" secondItem="QuQ-nh-u21" secondAttribute="bottom" constant="20" symbolic="YES" id="Cji-jC-95u"/>
+                            <constraint firstItem="QuQ-nh-u21" firstAttribute="baseline" secondItem="1d2-WD-CbX" secondAttribute="baseline" id="HYR-am-8sz"/>
+                            <constraint firstItem="lXT-vq-Ssg" firstAttribute="top" secondItem="vx6-mg-hVs" secondAttribute="bottom" constant="20" id="Iie-gm-hNg"/>
+                            <constraint firstAttribute="trailing" secondItem="QuQ-nh-u21" secondAttribute="trailing" constant="20" symbolic="YES" id="O6z-Fe-rDo"/>
                             <constraint firstItem="6aY-RP-CRz" firstAttribute="baseline" secondItem="lXT-vq-Ssg" secondAttribute="baseline" id="Q75-Wc-Uej"/>
-                            <constraint firstItem="4gd-is-33z" firstAttribute="top" secondItem="f2y-cx-rCu" secondAttribute="bottom" constant="20" symbolic="YES" id="Qhw-mH-vx5"/>
+                            <constraint firstItem="QuQ-nh-u21" firstAttribute="top" secondItem="NKn-AF-nJ0" secondAttribute="bottom" constant="20" symbolic="YES" id="Qhw-mH-vx5"/>
                             <constraint firstItem="i4P-xu-JjH" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="T5Q-OE-s6U"/>
-                            <constraint firstItem="f2y-cx-rCu" firstAttribute="top" secondItem="NKn-AF-nJ0" secondAttribute="bottom" constant="8" symbolic="YES" id="VVo-j6-9Fx"/>
                             <constraint firstItem="6aY-RP-CRz" firstAttribute="leading" secondItem="lXT-vq-Ssg" secondAttribute="trailing" constant="12" symbolic="YES" id="X5B-9i-rE6"/>
                             <constraint firstItem="J5Q-6e-7F2" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="Xny-hZ-n9X"/>
-                            <constraint firstItem="9CL-zi-ldw" firstAttribute="centerY" secondItem="4gd-is-33z" secondAttribute="centerY" id="bw0-fG-pNP"/>
+                            <constraint firstItem="9CL-zi-ldw" firstAttribute="centerY" secondItem="QuQ-nh-u21" secondAttribute="centerY" id="bw0-fG-pNP"/>
                             <constraint firstItem="vx6-mg-hVs" firstAttribute="top" secondItem="wJ5-4V-x2L" secondAttribute="bottom" constant="8" symbolic="YES" id="cQH-a5-JhN"/>
                             <constraint firstItem="NKn-AF-nJ0" firstAttribute="top" secondItem="J5Q-6e-7F2" secondAttribute="bottom" constant="8" symbolic="YES" id="gWm-C8-EuU"/>
                             <constraint firstItem="i4P-xu-JjH" firstAttribute="baseline" secondItem="lXT-vq-Ssg" secondAttribute="baseline" id="gvS-og-hFs"/>
                             <constraint firstItem="wJ5-4V-x2L" firstAttribute="top" secondItem="MMC-oA-yLt" secondAttribute="top" constant="20" symbolic="YES" id="hEa-ew-zUU"/>
-                            <constraint firstItem="4gd-is-33z" firstAttribute="leading" secondItem="9CL-zi-ldw" secondAttribute="trailing" constant="8" symbolic="YES" id="haV-0Z-kTG"/>
+                            <constraint firstItem="QuQ-nh-u21" firstAttribute="leading" secondItem="9CL-zi-ldw" secondAttribute="trailing" constant="8" symbolic="YES" id="haV-0Z-kTG"/>
                             <constraint firstItem="lXT-vq-Ssg" firstAttribute="leading" secondItem="i4P-xu-JjH" secondAttribute="trailing" constant="8" symbolic="YES" id="iCq-a9-JKj"/>
                             <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="6aY-RP-CRz" secondAttribute="trailing" constant="20" symbolic="YES" id="jdI-FO-7hW"/>
                             <constraint firstAttribute="trailing" secondItem="wJ5-4V-x2L" secondAttribute="trailing" constant="20" symbolic="YES" id="liX-3P-dlS"/>
                             <constraint firstAttribute="trailing" secondItem="J5Q-6e-7F2" secondAttribute="trailing" constant="20" symbolic="YES" id="p3O-dz-8qX"/>
-                            <constraint firstAttribute="trailing" secondItem="f2y-cx-rCu" secondAttribute="trailing" constant="20" symbolic="YES" id="wqg-F7-FCX"/>
                             <constraint firstItem="J5Q-6e-7F2" firstAttribute="top" secondItem="lXT-vq-Ssg" secondAttribute="bottom" constant="8" symbolic="YES" id="wrk-8H-Efi"/>
                         </constraints>
                     </view>
@@ -177,9 +163,202 @@ DQ
                     </connections>
                 </viewController>
                 <customObject id="l2l-94-OEr" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="438"/>
+        </scene>
+        <!--Subscription Configuration View Controller-->
+        <scene sceneID="cCL-j3-Ar0">
+            <objects>
+                <viewController storyboardIdentifier="SubscriptionConfigurationViewController" id="BZ7-W8-kUl" customClass="VNASubscriptionConfigurationViewController" sceneMemberID="viewController">
+                    <view key="view" translatesAutoresizingMaskIntoConstraints="NO" id="ow5-wg-Mba">
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="263"/>
+                        <subviews>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Vb7-pA-SGG">
+                                <rect key="frame" x="18" y="227" width="414" height="16"/>
+                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Configure your subscription" id="uLv-CN-Udq">
+                                    <font key="font" metaFont="systemBold"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="zxb-bN-587">
+                                <rect key="frame" x="18" y="177" width="414" height="42"/>
+                                <textFieldCell key="cell" controlSize="small" selectable="YES" id="2Aw-dw-pFF">
+                                    <font key="font" metaFont="smallSystem"/>
+                                    <string key="title">Enter the folder name for your subscription. You may also choose a group folder and choose to add your subscription to your Open Reader server, if configured in Syncing settings.</string>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <gridView xPlacement="leading" yPlacement="fill" rowAlignment="firstBaseline" rowSpacing="8" columnSpacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="JyC-4F-RaA">
+                                <rect key="frame" x="20" y="60" width="410" height="97"/>
+                                <constraints>
+                                    <constraint firstItem="f2y-cx-rCu" firstAttribute="leading" secondItem="H6c-J8-pwx" secondAttribute="leading" id="bIK-lH-fwu"/>
+                                </constraints>
+                                <rows>
+                                    <gridRow id="0Eg-Nh-KcN"/>
+                                    <gridRow id="PoZ-UQ-BMo"/>
+                                    <gridRow id="DDa-Q2-PC9"/>
+                                    <gridRow id="vVC-s8-eLx"/>
+                                </rows>
+                                <columns>
+                                    <gridColumn xPlacement="trailing" id="zv5-Cr-3gf"/>
+                                    <gridColumn id="X4j-em-Nir"/>
+                                </columns>
+                                <gridCells>
+                                    <gridCell row="0Eg-Nh-KcN" column="zv5-Cr-3gf" id="DGs-4p-qn2">
+                                        <textField key="contentView" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="rYT-2X-EG9">
+                                            <rect key="frame" x="31" y="81" width="51" height="16"/>
+                                            <textFieldCell key="cell" lineBreakMode="clipping" title="Source:" id="fol-2k-B7w">
+                                                <font key="font" usesAppearanceFont="YES"/>
+                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                        </textField>
+                                    </gridCell>
+                                    <gridCell row="0Eg-Nh-KcN" column="X4j-em-Nir" id="cB3-xo-Cu9">
+                                        <textField key="contentView" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="u8V-tW-dkL">
+                                            <rect key="frame" x="86" y="81" width="47" height="16"/>
+                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" selectable="YES" title="Source" id="hjM-q5-7BH">
+                                                <font key="font" usesAppearanceFont="YES"/>
+                                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                            <connections>
+                                                <accessibilityConnection property="title" destination="rYT-2X-EG9" id="lQt-Vo-LGo"/>
+                                            </connections>
+                                        </textField>
+                                    </gridCell>
+                                    <gridCell row="PoZ-UQ-BMo" column="zv5-Cr-3gf" id="ZMr-dB-VTJ">
+                                        <textField key="contentView" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="kL3-hW-ARl">
+                                            <rect key="frame" x="-1" y="55" width="83" height="16"/>
+                                            <textFieldCell key="cell" lineBreakMode="clipping" title="Folder name:" id="zy2-zv-vus">
+                                                <font key="font" metaFont="system"/>
+                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                        </textField>
+                                    </gridCell>
+                                    <gridCell row="PoZ-UQ-BMo" column="X4j-em-Nir" xPlacement="fill" id="qFv-df-Kbm">
+                                        <textField key="contentView" horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fY1-J1-zcX">
+                                            <rect key="frame" x="88" y="52" width="322" height="21"/>
+                                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="GCh-RB-AtG">
+                                                <font key="font" metaFont="system"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                            <connections>
+                                                <accessibilityConnection property="title" destination="kL3-hW-ARl" id="Apf-WM-GHI"/>
+                                                <outlet property="delegate" destination="BZ7-W8-kUl" id="iAo-wS-7sh"/>
+                                            </connections>
+                                        </textField>
+                                    </gridCell>
+                                    <gridCell row="DDa-Q2-PC9" column="zv5-Cr-3gf" id="e0r-MY-z9h">
+                                        <textField key="contentView" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Ebq-cH-KeO">
+                                            <rect key="frame" x="-2" y="27" width="84" height="16"/>
+                                            <textFieldCell key="cell" lineBreakMode="clipping" title="Group folder:" id="CZG-VC-vHi">
+                                                <font key="font" metaFont="system"/>
+                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                        </textField>
+                                    </gridCell>
+                                    <gridCell row="DDa-Q2-PC9" column="X4j-em-Nir" id="YFC-UE-CrP">
+                                        <popUpButton key="contentView" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="H6c-J8-pwx">
+                                            <rect key="frame" x="85" y="20" width="72" height="25"/>
+                                            <popUpButtonCell key="cell" type="push" title="None" bezelStyle="rounded" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="FIP-Tv-NPq" id="Q0T-yX-ya7">
+                                                <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                                <font key="font" metaFont="message"/>
+                                                <menu key="menu" id="1WO-CC-U0a">
+                                                    <items>
+                                                        <menuItem title="None" state="on" id="FIP-Tv-NPq">
+                                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                                        </menuItem>
+                                                        <menuItem isSeparatorItem="YES" id="R3R-qo-7IS"/>
+                                                    </items>
+                                                </menu>
+                                            </popUpButtonCell>
+                                            <connections>
+                                                <accessibilityConnection property="title" destination="Ebq-cH-KeO" id="8bS-IA-UsY"/>
+                                            </connections>
+                                        </popUpButton>
+                                    </gridCell>
+                                    <gridCell row="vVC-s8-eLx" column="zv5-Cr-3gf" headOfMergedCell="3EW-9Q-JLi" id="3EW-9Q-JLi">
+                                        <button key="contentView" horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="f2y-cx-rCu">
+                                            <rect key="frame" x="86" y="-1" width="324" height="18"/>
+                                            <buttonCell key="cell" type="check" title="Subscribe in Open Reader" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="aRg-GQ-OaB">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="HED-8f-4GH" name="value" keyPath="values.GoogleNewSubscription" id="bNx-e8-hZV"/>
+                                                <binding destination="HED-8f-4GH" name="enabled" keyPath="values.SyncGoogleReader" id="c5D-Pq-unH"/>
+                                            </connections>
+                                        </button>
+                                    </gridCell>
+                                    <gridCell row="vVC-s8-eLx" column="X4j-em-Nir" headOfMergedCell="3EW-9Q-JLi" id="Aab-Kq-amS"/>
+                                </gridCells>
+                            </gridView>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="FHx-vL-CM7">
+                                <rect key="frame" x="13" y="13" width="76" height="32"/>
+                                <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="Ld6-4g-mTO">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                    <string key="keyEquivalent" base64-UTF8="YES">
+Gw
+</string>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="cancel:" target="BZ7-W8-kUl" id="NHM-pe-PXe"/>
+                                </connections>
+                            </button>
+                            <button tag="100" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="4gd-is-33z">
+                                <rect key="frame" x="342" y="13" width="95" height="32"/>
+                                <buttonCell key="cell" type="push" title="Subscribe" bezelStyle="rounded" alignment="center" borderStyle="border" tag="100" inset="2" id="E4e-yE-wwv">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                    <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="subscribe:" target="BZ7-W8-kUl" id="apK-LF-hk2"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="FHx-vL-CM7" firstAttribute="top" secondItem="JyC-4F-RaA" secondAttribute="bottom" constant="20" symbolic="YES" id="Ega-qy-Dnu"/>
+                            <constraint firstItem="JyC-4F-RaA" firstAttribute="top" secondItem="zxb-bN-587" secondAttribute="bottom" constant="20" id="HVa-Ej-Bcn"/>
+                            <constraint firstAttribute="bottom" secondItem="4gd-is-33z" secondAttribute="bottom" constant="20" symbolic="YES" id="IEw-I1-vbl"/>
+                            <constraint firstAttribute="trailing" secondItem="JyC-4F-RaA" secondAttribute="trailing" constant="20" symbolic="YES" id="IKo-qV-VK6"/>
+                            <constraint firstItem="Vb7-pA-SGG" firstAttribute="leading" secondItem="ow5-wg-Mba" secondAttribute="leading" constant="20" symbolic="YES" id="Iyj-q2-TJk"/>
+                            <constraint firstItem="4gd-is-33z" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="FHx-vL-CM7" secondAttribute="trailing" constant="12" symbolic="YES" id="JqO-lv-ll0"/>
+                            <constraint firstAttribute="trailing" secondItem="Vb7-pA-SGG" secondAttribute="trailing" constant="20" symbolic="YES" id="c8p-Yb-hRy"/>
+                            <constraint firstItem="zxb-bN-587" firstAttribute="leading" secondItem="ow5-wg-Mba" secondAttribute="leading" constant="20" symbolic="YES" id="dgf-v7-hwY"/>
+                            <constraint firstItem="zxb-bN-587" firstAttribute="top" secondItem="Vb7-pA-SGG" secondAttribute="bottom" constant="8" symbolic="YES" id="e5N-UX-KBb"/>
+                            <constraint firstItem="Vb7-pA-SGG" firstAttribute="top" secondItem="ow5-wg-Mba" secondAttribute="top" constant="20" symbolic="YES" id="gs2-9E-crx"/>
+                            <constraint firstItem="FHx-vL-CM7" firstAttribute="leading" secondItem="ow5-wg-Mba" secondAttribute="leading" constant="20" symbolic="YES" id="jr7-AO-Hsb"/>
+                            <constraint firstAttribute="trailing" secondItem="zxb-bN-587" secondAttribute="trailing" constant="20" symbolic="YES" id="ll1-68-vO0"/>
+                            <constraint firstItem="JyC-4F-RaA" firstAttribute="leading" secondItem="ow5-wg-Mba" secondAttribute="leading" constant="20" symbolic="YES" id="nts-ro-geb"/>
+                            <constraint firstItem="4gd-is-33z" firstAttribute="baseline" secondItem="FHx-vL-CM7" secondAttribute="baseline" id="qJq-qx-Cg7"/>
+                            <constraint firstAttribute="trailing" secondItem="4gd-is-33z" secondAttribute="trailing" constant="20" symbolic="YES" id="trp-sE-DVV"/>
+                            <constraint firstItem="4gd-is-33z" firstAttribute="width" relation="greaterThanOrEqual" secondItem="FHx-vL-CM7" secondAttribute="width" id="wA3-aY-6eC"/>
+                        </constraints>
+                        <connections>
+                            <outlet property="nextKeyView" destination="fY1-J1-zcX" id="Deo-Bl-q6L"/>
+                        </connections>
+                    </view>
+                    <connections>
+                        <outlet property="folderNameTextField" destination="fY1-J1-zcX" id="yjM-Pn-fhs"/>
+                        <outlet property="groupFolderPopUpButton" destination="H6c-J8-pwx" id="DBa-1c-ARA"/>
+                        <outlet property="hostNameTextField" destination="u8V-tW-dkL" id="CxM-wh-pYo"/>
+                        <outlet property="subscribeButton" destination="4gd-is-33z" id="679-Gh-BlR"/>
+                    </connections>
+                </viewController>
+                <customObject id="MOp-2m-wGE" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
                 <userDefaultsController representsSharedInstance="YES" id="HED-8f-4GH"/>
             </objects>
-            <point key="canvasLocation" x="0.0" y="450"/>
+            <point key="canvasLocation" x="505" y="437"/>
         </scene>
     </scenes>
 </document>

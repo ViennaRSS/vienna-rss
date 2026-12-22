@@ -1813,14 +1813,11 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 /* createNewSubscription
  * Create a new subscription for the specified URL under the given parent folder.
  */
--(void)createNewSubscription:(NSString *)urlString underFolder:(NSInteger)parentId afterChild:(NSInteger)predecessorId
+- (void)createNewSubscription:(NSString *)urlString
+                   folderName:(NSString *)folderName
+                  underFolder:(NSInteger)parentId
+                   afterChild:(NSInteger)predecessorId
 {
-    if (parentId == -1) {
-        parentId = self.foldersTree.groupParentSelection;
-    }
-    if (predecessorId == -1) {
-        predecessorId = self.foldersTree.actualSelection;
-    }
     Folder *currentFolder = [db folderFromID:predecessorId];
     if (parentId == VNAFolderTypeRoot && currentFolder.type != VNAFolderTypeRSS && currentFolder.type != VNAFolderTypeOpenReader) {
         predecessorId = -1;
@@ -1843,10 +1840,11 @@ static void *VNAAppControllerObserverContext = &VNAAppControllerObserverContext;
 	
 	// Create the new folder.
 	if ([Preferences standardPreferences].syncOpenReader && [Preferences standardPreferences].preferOpenReaderWhenSubscribing) {	//creates in OpenReader
-		NSString * folderName = [db folderFromID:parentId].name;
-		[[OpenReader sharedManager] subscribeToFeed:urlString withLabel:folderName];
+        // TODO: Apply folderName to OpenReader as well
+		NSString *containingFolderName = [db folderFromID:parentId].name;
+		[[OpenReader sharedManager] subscribeToFeed:urlString withLabel:containingFolderName];
 	} else { //creates locally
-		NSInteger folderId = [db addRSSFolder:[Database untitledFeedFolderName]
+		NSInteger folderId = [db addRSSFolder:folderName
                                   underParent:parentId
                                    afterChild:predecessorId
                               subscriptionURL:urlString];

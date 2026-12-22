@@ -19,9 +19,11 @@
 
 @import Foundation;
 
+@class VNAFeedURL;
+
 NS_ASSUME_NONNULL_BEGIN
 
-typedef void (^VNASubscriptionModelCompletionHandler)(NSURL * _Nullable url, NSError * _Nullable error);
+typedef void (^VNASubscriptionModelCompletionHandler)(VNAFeedURL * _Nullable feedURL, NSError * _Nullable error);
 
 @interface SubscriptionModel : NSObject
 

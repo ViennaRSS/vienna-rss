@@ -43,7 +43,7 @@ class SubscriptionModelTests: XCTestCase {
         }
 
         let verifiedURL = try await subscriptionModel?.verifiedFeedURL(from: unverifiedURL)
-        XCTAssertEqual(expectedURL, verifiedURL)
+        XCTAssertEqual(expectedURL, verifiedURL?.absoluteURL)
     }
 
     func testVerificationOfCompleteWebURLs() async throws {
@@ -56,7 +56,7 @@ class SubscriptionModelTests: XCTestCase {
         }
 
         let verifiedURL = try await subscriptionModel.verifiedFeedURL(from: unverifiedURL)
-        XCTAssertEqual(expectedURL, verifiedURL)
+        XCTAssertEqual(expectedURL, verifiedURL.absoluteURL)
     }
 
     func testVerificationOfIncompleteWebURLs() async throws {
@@ -70,6 +70,6 @@ class SubscriptionModelTests: XCTestCase {
         }
 
         let verifiedURL = try await subscriptionModel.verifiedFeedURL(from: unverifiedURL)
-        XCTAssertEqual(expectedURL, verifiedURL)
+        XCTAssertEqual(expectedURL, verifiedURL.absoluteURL)
     }
 }

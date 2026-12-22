@@ -68,12 +68,12 @@ NSErrorDomain const VNASubscriptionModelErrorDomain = @"VNASubscriptionModelErro
     // If the URL starts with feed or ends with a feed extension then we're going
     // assume it's a feed.
     if ([rssFeedURL.scheme isEqualToString:@"feed"]) {
-        completionHandler(rssFeedURL, nil);
+        completionHandler([VNAFeedURL feedURLWithURL:rssFeedURL title:nil], nil);
         return;
     }
     
     if ([rssFeedURL.pathExtension isEqualToString:@"rss"] || [rssFeedURL.pathExtension isEqualToString:@"rdf"] || [rssFeedURL.pathExtension isEqualToString:@"xml"]) {
-        completionHandler(rssFeedURL, nil);
+        completionHandler([VNAFeedURL feedURLWithURL:rssFeedURL title:nil], nil);
         return;
     }
     
@@ -106,7 +106,7 @@ NSErrorDomain const VNASubscriptionModelErrorDomain = @"VNASubscriptionModelErro
 
         if (((NSHTTPURLResponse *)response).statusCode != 200) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                completionHandler(rssFeedURL, error);
+                completionHandler([VNAFeedURL feedURLWithURL:rssFeedURL title:nil], error);
             });
             return;
         }
@@ -116,7 +116,7 @@ NSErrorDomain const VNASubscriptionModelErrorDomain = @"VNASubscriptionModelErro
         NSArray<VNAFeedURL *> *urls = [discoverer feedURLs];
         if (urls.count > 0) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                completionHandler(urls.firstObject.absoluteURL, nil);
+                completionHandler(urls.firstObject, nil);
             });
         } else {
             dispatch_async(dispatch_get_main_queue(), ^{

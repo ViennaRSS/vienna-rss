@@ -233,8 +233,10 @@
 		F6CAA5A72C5D8C2E00590858 /* LinkPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5A62C5D8C2E00590858 /* LinkPlugin.m */; };
 		F6CAA5AA2C5D901600590858 /* FeedSourcePlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5A82C5D901600590858 /* FeedSourcePlugin.m */; };
 		F6CAA5AD2C5D91B600590858 /* SyncServerPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5AC2C5D91B600590858 /* SyncServerPlugin.m */; };
+		F6CC419230DD7AD700BE041B /* FeedURL.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CC419130DD7AD700BE041B /* FeedURL.m */; };
 		F6CE47131E7E3DCB0045EAD7 /* ActivityItem.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CE47121E7E3DCB0045EAD7 /* ActivityItem.m */; };
 		F6D0089C1EF95C9D008F2D3B /* InfoPanelManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F6D0089B1EF95C9D008F2D3B /* InfoPanelManager.m */; };
+		F6D31F2830C5D7A0003CE589 /* SubscriptionConfigurationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */; };
 		F6D572AE1E26AA8A00CDA909 /* FeedCredentials.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B01E26AA8A00CDA909 /* FeedCredentials.xib */; };
 		F6D572B11E26AA9000CDA909 /* GroupFolder.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B31E26AA9000CDA909 /* GroupFolder.xib */; };
 		F6D572B41E26AA9900CDA909 /* InfoWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B61E26AA9900CDA909 /* InfoWindow.xib */; };
@@ -661,10 +663,14 @@
 		F6CAA5A92C5D901600590858 /* FeedSourcePlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FeedSourcePlugin.h; sourceTree = "<group>"; };
 		F6CAA5AB2C5D91B600590858 /* SyncServerPlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncServerPlugin.h; sourceTree = "<group>"; };
 		F6CAA5AC2C5D91B600590858 /* SyncServerPlugin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncServerPlugin.m; sourceTree = "<group>"; };
+		F6CC419030DD7AD700BE041B /* FeedURL.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FeedURL.h; sourceTree = "<group>"; };
+		F6CC419130DD7AD700BE041B /* FeedURL.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FeedURL.m; sourceTree = "<group>"; };
 		F6CE47111E7E3DBD0045EAD7 /* ActivityItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActivityItem.h; sourceTree = "<group>"; };
 		F6CE47121E7E3DCB0045EAD7 /* ActivityItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActivityItem.m; sourceTree = "<group>"; };
 		F6D0089B1EF95C9D008F2D3B /* InfoPanelManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InfoPanelManager.m; sourceTree = "<group>"; };
 		F6D0089D1EF95CAC008F2D3B /* InfoPanelManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InfoPanelManager.h; sourceTree = "<group>"; };
+		F6D31F2630C5D7A0003CE589 /* SubscriptionConfigurationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionConfigurationViewController.h; sourceTree = "<group>"; };
+		F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SubscriptionConfigurationViewController.m; sourceTree = "<group>"; };
 		F6D474E330D76FC1005FCA01 /* SubscriptionEditing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionEditing.h; sourceTree = "<group>"; };
 		F6D5732A1E26B19E00CDA909 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/FeedCredentials.xib; sourceTree = "<group>"; };
 		F6D5732B1E26B19F00CDA909 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/GroupFolder.xib; sourceTree = "<group>"; };
@@ -1466,9 +1472,13 @@
 				F6F2029E2D19DD3A004BB948 /* SubscribeViewController.m */,
 				F6587A8A30C5969500DF42D3 /* SubscriptionSourceViewController.h */,
 				F6587A8B30C5969500DF42D3 /* SubscriptionSourceViewController.m */,
+				F6D31F2630C5D7A0003CE589 /* SubscriptionConfigurationViewController.h */,
+				F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */,
 				031E082E19DFA3A900194F9F /* SubscriptionModel.h */,
 				031E082F19DFA3A900194F9F /* SubscriptionModel.m */,
 				F615824223834D6500D2BD41 /* FeedDiscoverer.swift */,
+				F6CC419030DD7AD700BE041B /* FeedURL.h */,
+				F6CC419130DD7AD700BE041B /* FeedURL.m */,
 			);
 			path = Subscribing;
 			sourceTree = "<group>";
@@ -1890,6 +1900,7 @@
 				0349813E1A206FD900014F29 /* GeneralPreferencesViewController.m in Sources */,
 				2F5AC4202198E1AA00A7EDDE /* TitleChangingTabViewItem.swift in Sources */,
 				2F2280382271B18A005D1023 /* ArticleStyleLoader.swift in Sources */,
+				F6D31F2830C5D7A0003CE589 /* SubscriptionConfigurationViewController.m in Sources */,
 				AAFAF3FE088056D800DAFF04 /* Keychain.m in Sources */,
 				032280311A33BCD8007DE933 /* Article.m in Sources */,
 				F6B3561525616313008CA1ED /* DownloadItem.m in Sources */,
@@ -1990,6 +2001,7 @@
 				435028AF165DE9E00018EDB7 /* RefreshManager.m in Sources */,
 				F6AFC16D2CAFCD2E00106E80 /* SettingsTabViewController.swift in Sources */,
 				F6C136622D07408E009E42F8 /* HTMLParser.swift in Sources */,
+				F6CC419230DD7AD700BE041B /* FeedURL.m in Sources */,
 				435028B0165DE9E00018EDB7 /* SmartFolder.m in Sources */,
 				435028B1165DE9E00018EDB7 /* SearchMethod.m in Sources */,
 				F6587A8C30C5969500DF42D3 /* SubscriptionSourceViewController.m in Sources */,

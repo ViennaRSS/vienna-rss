@@ -20,13 +20,18 @@
 #import "SubscribeViewController.h"
 
 #import "AppController.h"
+#import "FeedURL.h"
 #import "Folder.h"
+#import "SubscriptionConfigurationViewController.h"
 #import "SubscriptionRequest.h"
 #import "SubscriptionSourceViewController.h"
 
 static NSStoryboardName const VNASubscribeStoryboardName = @"Subscribe";
 
-@interface VNASubscribeViewController () <VNASubscriptionSourceViewControllerDelegate>
+@interface VNASubscribeViewController () <VNASubscriptionSourceViewControllerDelegate,
+                                          VNASubscriptionConfigurationViewControllerDelegate>
+
+@property (nonatomic) VNAFeedURL *selectedFeedURL;
 
 @end
 
@@ -65,6 +70,22 @@ static NSStoryboardName const VNASubscribeStoryboardName = @"Subscribe";
     return viewController;
 }
 
+- (VNASubscriptionConfigurationViewController *)subscriptionConfigurationViewController
+{
+    NSStoryboardControllerCreator creator = ^id _Nullable(NSCoder *coder) {
+        VNASubscriptionRequest *request = self.request;
+        return [[VNASubscriptionConfigurationViewController alloc] initWithCoder:coder
+                                                                         feedURL:self.selectedFeedURL
+                                                            suggestedGroupFolder:request.groupFolder
+                                                          suggestedSiblingFolder:request.siblingFolder
+                                                                        delegate:self];
+    };
+    VNASubscriptionConfigurationViewController *viewController =
+        [self.storyboard instantiateControllerWithIdentifier:VNASubscriptionConfigurationViewControllerSceneIdentifier
+                                                     creator:creator];
+    return viewController;
+}
+
 // This method assumes that the autoresizing mask is used for Auto Layout.
 - (void)embedChildViewController:(NSViewController *)viewController
 {
@@ -76,25 +97,99 @@ static NSStoryboardName const VNASubscribeStoryboardName = @"Subscribe";
     childView.frame = parentView.bounds;
 }
 
+- (void)transitionFromChildViewController:(NSViewController *)oldViewController
+                    toChildViewController:(NSViewController *)newViewController
+{
+    [self addChildViewController:newViewController];
+
+    // To have a flowing, animated transition between the views, the window's
+    // content size has to be updated as well. For this, the new child view's
+    // target size has to be obtained first.
+    NSView *parentView = self.view;
+    NSSize parentSize = parentView.bounds.size;
+    NSView *newChildView = newViewController.view;
+
+    // Keep the current width, which the user may have changed, unless the new
+    // child view's fitting width is wider.
+    CGFloat targetWidth = MAX(parentSize.width, newChildView.fittingSize.width);
+
+    // The new child view's fitting height (for the target width) can only be
+    // obtained once the new child view's layout is calculated, which will not
+    // have happened yet. Therefore, the new child view will update its layout
+    // now, while being constrained by the target width.
+    NSLayoutConstraint *widthConstraint =
+        [newChildView.widthAnchor constraintEqualToConstant:targetWidth];
+    [newChildView addConstraint:widthConstraint];
+    [newChildView layoutSubtreeIfNeeded];
+    CGFloat targetHeight = newChildView.fittingSize.height;
+    [newChildView removeConstraint:widthConstraint];
+
+    NSSize newViewSize = NSMakeSize(targetWidth, targetHeight);
+    BOOL windowShouldResize = !NSEqualSizes(newViewSize, parentSize);
+
+    [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+        context.allowsImplicitAnimation = YES;
+
+        if (windowShouldResize) {
+            NSWindow *window = parentView.window;
+            if ([window.contentViewController isEqual:self] && window.isSheet) {
+                [window setContentSize:newViewSize];
+            }
+        }
+
+        // The transition must use the NSViewControllerTransitionNone option,
+        // otherwise it will interfere with the animation context animations.
+        [self transitionFromViewController:oldViewController
+                          toViewController:newViewController
+                                   options:NSViewControllerTransitionNone
+                         completionHandler:^{
+            newChildView.translatesAutoresizingMaskIntoConstraints = NO;
+            [NSLayoutConstraint activateConstraints:@[
+                [newChildView.topAnchor constraintEqualToAnchor:parentView.topAnchor],
+                [newChildView.bottomAnchor constraintEqualToAnchor:parentView.bottomAnchor],
+                [newChildView.leadingAnchor constraintEqualToAnchor:parentView.leadingAnchor],
+                [newChildView.trailingAnchor constraintEqualToAnchor:parentView.trailingAnchor],
+            ]];
+
+            [oldViewController removeFromParentViewController];
+        }];
+    }];
+}
+
 // MARK: - VNASubscriptionSourceViewControllerDelegate
 
 - (void)subscriptionSourceViewController:(VNASubscriptionSourceViewController *)viewController
-                    didFinishWithFeedURL:(NSURL *)feedURL
+                    didFinishWithFeedURL:(VNAFeedURL *)feedURL
 {
-    NSInteger groupFolderID = self.request.groupFolder ? self.request.groupFolder.itemId : -1;
-    NSInteger siblingFolderID = self.request.siblingFolder ? self.request.siblingFolder.itemId : -1;
+    self.selectedFeedURL = feedURL;
 
-    // call the controller to create the new subscription
-    // or select the existing one if it already exists
-    [APPCONTROLLER createNewSubscription:feedURL.absoluteString
-                             underFolder:groupFolderID
-                              afterChild:siblingFolderID];
-
-    // Close the window
-    [self dismissController:self];
+    [self transitionFromChildViewController:viewController
+                      toChildViewController:[self subscriptionConfigurationViewController]];
 }
 
 - (void)subscriptionSourceViewControllerDidCancel:(VNASubscriptionSourceViewController *)viewController
+{
+    [self dismissController:self];
+}
+
+// MARK: - VNASubscriptionConfigurationViewControllerDelegate
+
+- (void)subscriptionConfigurationViewController:(VNASubscriptionConfigurationViewController *)viewController
+                            didSelectFolderName:(NSString *)folderName
+                                    groupFolder:(nullable Folder *)groupFolder
+                                  siblingFolder:(nullable Folder *)siblingFolder
+{
+    NSInteger groupFolderID = groupFolder ? groupFolder.itemId : -1;
+    NSInteger siblingFolderID = siblingFolder ? siblingFolder.itemId : -1;
+    [APPCONTROLLER createNewSubscription:self.selectedFeedURL.absoluteURL.absoluteString
+                              folderName:folderName
+                             underFolder:groupFolderID
+                              afterChild:siblingFolderID];
+
+    [self dismissController:self];
+}
+
+- (void)subscriptionConfigurationViewControllerDidCancel:(VNASubscriptionConfigurationViewController *)viewController
 {
     [self dismissController:self];
 }
