@@ -67,6 +67,7 @@
         dispatch_semaphore_signal(sema);
     }];
     [task resume];
+    [session finishTasksAndInvalidate];
     // Now we wait until the task response block will send a signal
     dispatch_semaphore_wait(sema, DISPATCH_TIME_FOREVER);
     return myURL;
