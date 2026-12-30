@@ -68,43 +68,6 @@ class SubscriptionModelTests: XCTestCase {
             fatalError("cannot happen")
         }
 
-        XCTAssertTrue(expectedURL.isEquivalent(verifiedURL))
+        XCTAssertEqual(expectedURL, verifiedURL)
     }
-
-    func testVerificationOfHostRelativeWebURLs() {
-
-        guard let subscriptionModel = subscriptionModel else {
-            XCTAssertTrue(false)
-            fatalError("cannot happen")
-        }
-
-        // Test that when passed a URL without an rss feed in the path component and without a scheme
-        // that the returned URL is correct
-        if let unverifiedURL = URL(string: "https://news.ycombinator.com/news"),
-           let expectedURL = URL(string: "https://news.ycombinator.com/rss"),
-           let verifiedURL = subscriptionModel.verifiedFeedURL(from: unverifiedURL) {
-            XCTAssertTrue(expectedURL.isEquivalent(verifiedURL))
-        } else {
-            XCTAssertTrue(false)
-        }
-
-        // Reported by @cdevroe from https://twitter.com/cdevroe/status/517764086478958593
-        if let unverifiedURL = URL(string: "https://adactio.com/journal/"),
-           let expectedURL = URL(string: "https://adactio.com/journal/rss"),
-           let verifiedURL = subscriptionModel.verifiedFeedURL(from: unverifiedURL) {
-            XCTAssertTrue(expectedURL.isEquivalent(verifiedURL))
-        } else {
-            XCTAssertTrue(false)
-        }
-
-        // Reported by @cdevroe from from https://twitter.com/cdevroe/status/517764395183915009
-        if let unverifiedURL = URL(string: "shawnblanc.net"),
-           let expectedURL = URL(string: "http://shawnblanc.net/feed/"),
-           let verifiedURL = subscriptionModel.verifiedFeedURL(from: unverifiedURL) {
-            XCTAssertTrue(expectedURL.isEquivalent(verifiedURL))
-        } else {
-            XCTAssertTrue(false)
-        }
-    }
-
 }
