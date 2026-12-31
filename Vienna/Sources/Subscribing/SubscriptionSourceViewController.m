@@ -117,7 +117,6 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
     // Look on the pasteboard to see if there's an http:// url and, if so, prime the
     // URL field with it. A handy shortcut.
     NSString *candidateURL = self.initialURL.absoluteString;
-    BOOL fromClipboard = NO;
     if (!candidateURL) {
         NSData *pboardData = [NSPasteboard.generalPasteboard dataForType:NSPasteboardTypeString];
         if (pboardData) {
@@ -131,7 +130,6 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
                  [lowerCasePasteString hasPrefix:@"https://"] ||
                  [lowerCasePasteString hasPrefix:@"feed://"])) {
                 candidateURL = pasteString;
-                fromClipboard = YES;
             }
         }
     }
@@ -147,14 +145,9 @@ NSStoryboardSceneIdentifier const VNASubscriptionSourceViewControllerSceneIdenti
     } else {
         self.feedSourceTextField.stringValue = @"";
     }
-    if (fromClipboard) {
-        [self.feedSourceTextField selectText:self];
-    }
 
     [self enableSubscribeButton];
     [self setLinkTitle];
-
-    [self.view.window makeFirstResponder:self.feedSourceTextField];
 }
 
 // MARK: Subscribing

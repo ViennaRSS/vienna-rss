@@ -24,19 +24,19 @@
             <objects>
                 <viewController storyboardIdentifier="SubscriptionSourceViewController" id="2KB-Uw-ELh" customClass="VNASubscriptionSourceViewController" sceneMemberID="viewController">
                     <view key="view" id="MMC-oA-yLt">
-                        <rect key="frame" x="0.0" y="0.0" width="450" height="269"/>
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="224"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="wJ5-4V-x2L">
-                                <rect key="frame" x="18" y="233" width="414" height="16"/>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wJ5-4V-x2L">
+                                <rect key="frame" x="18" y="188" width="414" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Create a new subscription" id="GUd-jl-hft">
                                     <font key="font" metaFont="systemBold"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="vx6-mg-hVs">
-                                <rect key="frame" x="18" y="199" width="414" height="26"/>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vx6-mg-hVs">
+                                <rect key="frame" x="18" y="154" width="414" height="26"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" id="3iY-uG-Ohs">
                                     <font key="font" metaFont="label"/>
                                     <string key="title">Enter the link for the news feed below. Or choose from the Source list to enter a shortcut name for the news feed provided by the source.</string>
@@ -44,8 +44,8 @@
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" preferredMaxLayoutWidth="180" translatesAutoresizingMaskIntoConstraints="NO" id="i4P-xu-JjH">
-                                <rect key="frame" x="18" y="161" width="51" height="16"/>
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="i4P-xu-JjH">
+                                <rect key="frame" x="18" y="116" width="51" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Source:" id="Ecq-9m-Kje">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -53,7 +53,7 @@
                                 </textFieldCell>
                             </textField>
                             <popUpButton horizontalHuggingPriority="750" verticalHuggingPriority="750" placeholderIntrinsicWidth="120" placeholderIntrinsicHeight="21" translatesAutoresizingMaskIntoConstraints="NO" id="lXT-vq-Ssg">
-                                <rect key="frame" x="72" y="154" width="127" height="26"/>
+                                <rect key="frame" x="72" y="109" width="127" height="26"/>
                                 <popUpButtonCell key="cell" type="push" bezelStyle="rounded" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="V9V-Ul-uOY">
                                     <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="message"/>
@@ -63,9 +63,9 @@
                                     <action selector="doLinkSourceChanged:" target="2KB-Uw-ELh" id="RPs-HE-eAf"/>
                                 </connections>
                             </popUpButton>
-                            <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6aY-RP-CRz">
-                                <rect key="frame" x="204" y="154" width="25" height="25"/>
-                                <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="D0K-xm-FNa">
+                            <button translatesAutoresizingMaskIntoConstraints="NO" id="6aY-RP-CRz">
+                                <rect key="frame" x="203" y="116" width="15" height="15"/>
+                                <buttonCell key="cell" type="bevel" bezelStyle="rounded" image="NSFollowLinkFreestandingTemplate" imagePosition="only" imageScaling="proportionallyDown" inset="2" id="D0K-xm-FNa">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
@@ -73,22 +73,18 @@
                                     <action selector="doShowSiteHomePage:" target="2KB-Uw-ELh" id="pMb-Ob-gin"/>
                                 </connections>
                             </button>
-                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="J5Q-6e-7F2">
-                                <rect key="frame" x="18" y="134" width="414" height="16"/>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="J5Q-6e-7F2">
+                                <rect key="frame" x="18" y="89" width="414" height="16"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="URL:" id="tVY-u7-siT">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" preferredMaxLayoutWidth="380" translatesAutoresizingMaskIntoConstraints="NO" id="NKn-AF-nJ0">
-                                <rect key="frame" x="20" y="60" width="410" height="66"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="66" id="BdL-Sn-VWW"/>
-                                    <constraint firstAttribute="height" relation="lessThanOrEqual" constant="198" id="sqG-E7-3Bz"/>
-                                </constraints>
-                                <textFieldCell key="cell" controlSize="small" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="nD9-H3-p6a">
-                                    <font key="font" metaFont="smallSystem"/>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="NKn-AF-nJ0">
+                                <rect key="frame" x="20" y="60" width="410" height="21"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="nD9-H3-p6a">
+                                    <font key="font" metaFont="system"/>
                                     <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
@@ -136,9 +132,9 @@ DQ
                             <constraint firstItem="lXT-vq-Ssg" firstAttribute="top" secondItem="vx6-mg-hVs" secondAttribute="bottom" constant="20" id="Iie-gm-hNg"/>
                             <constraint firstAttribute="trailing" secondItem="QuQ-nh-u21" secondAttribute="trailing" constant="20" symbolic="YES" id="O6z-Fe-rDo"/>
                             <constraint firstItem="6aY-RP-CRz" firstAttribute="baseline" secondItem="lXT-vq-Ssg" secondAttribute="baseline" id="Q75-Wc-Uej"/>
-                            <constraint firstItem="QuQ-nh-u21" firstAttribute="top" secondItem="NKn-AF-nJ0" secondAttribute="bottom" constant="20" symbolic="YES" id="Qhw-mH-vx5"/>
+                            <constraint firstItem="QuQ-nh-u21" firstAttribute="top" secondItem="NKn-AF-nJ0" secondAttribute="bottom" constant="20" id="Qhw-mH-vx5"/>
                             <constraint firstItem="i4P-xu-JjH" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="T5Q-OE-s6U"/>
-                            <constraint firstItem="6aY-RP-CRz" firstAttribute="leading" secondItem="lXT-vq-Ssg" secondAttribute="trailing" constant="12" symbolic="YES" id="X5B-9i-rE6"/>
+                            <constraint firstItem="6aY-RP-CRz" firstAttribute="leading" secondItem="lXT-vq-Ssg" secondAttribute="trailing" constant="8" symbolic="YES" id="X5B-9i-rE6"/>
                             <constraint firstItem="J5Q-6e-7F2" firstAttribute="leading" secondItem="MMC-oA-yLt" secondAttribute="leading" constant="20" symbolic="YES" id="Xny-hZ-n9X"/>
                             <constraint firstItem="9CL-zi-ldw" firstAttribute="centerY" secondItem="QuQ-nh-u21" secondAttribute="centerY" id="bw0-fG-pNP"/>
                             <constraint firstItem="vx6-mg-hVs" firstAttribute="top" secondItem="wJ5-4V-x2L" secondAttribute="bottom" constant="8" symbolic="YES" id="cQH-a5-JhN"/>
@@ -164,7 +160,7 @@ DQ
                 </viewController>
                 <customObject id="l2l-94-OEr" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="0.0" y="438"/>
+            <point key="canvasLocation" x="0.0" y="416"/>
         </scene>
         <!--Subscription Configuration View Controller-->
         <scene sceneID="cCL-j3-Ar0">
@@ -221,7 +217,7 @@ DQ
                                             <rect key="frame" x="86" y="81" width="47" height="16"/>
                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" selectable="YES" title="Source" id="hjM-q5-7BH">
                                                 <font key="font" usesAppearanceFont="YES"/>
-                                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
                                             <connections>
@@ -361,4 +357,7 @@ DQ
             <point key="canvasLocation" x="505" y="437"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="NSFollowLinkFreestandingTemplate" width="20" height="20"/>
+    </resources>
 </document>
