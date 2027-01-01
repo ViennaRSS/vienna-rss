@@ -129,7 +129,7 @@
  Removes the folder from the log and posts a notification.
  */
 - (void)handleWillDeleteFolder:(NSNotification *)nc {
-    Folder *folder = [[Database sharedManager] folderFromID:[nc.object integerValue]];
+    Folder *folder = nc.userInfo[VNADatabaseNotificationFolderUserInfoKey];
     ActivityItem *activityItem = [self itemByName:folder.name];
     NSUInteger activityItemIndex = [self.log indexOfObject:activityItem];
     NSIndexSet *indexes = [NSIndexSet indexSetWithIndex:activityItemIndex];

@@ -28,13 +28,18 @@
 #import "StringExtensions.h"
 #import "Constants.h"
 #import "ArticleRef.h"
-#import "NSNotificationAdditions.h"
+#import "NSNotificationCenter+MainQueueDispatch.h"
 #import "Article.h"
 #import "Folder.h"
 #import "Field.h"
 #import "Vienna-Swift.h"
 
 #define VNA_LOG os_log_create("--", "Database")
+
+NSNotificationName const VNADatabaseWillDeleteFolderNotification = @"Database Will Delete Folder";
+NSNotificationName const VNADatabaseDidDeleteFolderNotification = @"Database Did Delete Folder";
+NSString * const VNADatabaseNotificationFolderUserInfoKey = @"Folder";
+NSString * const VNADatabaseNotificationFolderIDUserInfoKey = @"FolderID";
 
 @interface Database ()
 
@@ -61,9 +66,6 @@ static NSInteger const VNAMinimumSupportedDatabaseVersion = 12;
 static NSInteger const VNACurrentDatabaseVersion = 27;
 
 @implementation Database
-
-NSNotificationName const VNADatabaseWillDeleteFolderNotification = @"Database Will Delete Folder";
-NSNotificationName const VNADatabaseDidDeleteFolderNotification = @"Database Did Delete Folder";
 
 - (instancetype)init
 {
@@ -1149,12 +1151,20 @@ NSNotificationName const VNADatabaseDidDeleteFolderNotification = @"Database Did
 	arrayOfChildFolders = [self arrayOfSubFolders:folder];
 	arrayOfFolderIds = [NSMutableArray arrayWithCapacity:arrayOfChildFolders.count];
 
+    NSNotificationCenter *notificationCenter = NSNotificationCenter.defaultCenter;
+
 	// Send the pre-delete notification before we start the transaction so that the handlers can
 	// safely do any database access.
 	for (folder in arrayOfChildFolders) {
 		numFolder = @(folder.itemId);
 		[arrayOfFolderIds addObject:numFolder];
-		[[NSNotificationCenter defaultCenter] vna_postNotificationOnMainThreadWithName:VNADatabaseWillDeleteFolderNotification object:numFolder];
+        NSNotificationName name = VNADatabaseWillDeleteFolderNotification;
+        NSDictionary *userInfo = @{
+            VNADatabaseNotificationFolderUserInfoKey: folder,
+        };
+        [notificationCenter vna_postNotificationNameOnMainQueue:name
+                                                         object:self
+                                                       userInfo:userInfo];
 	}
 
 	// Now do the deletion.
@@ -1163,7 +1173,13 @@ NSNotificationName const VNADatabaseDidDeleteFolderNotification = @"Database Did
 	// Send the post-delete notification after we're finished. Note that the folder actually corresponding to
 	// each numFolder won't exist any more and the handlers need to be aware of this.
     for (numFolder in arrayOfFolderIds) {
-		[[NSNotificationCenter defaultCenter] vna_postNotificationOnMainThreadWithName:VNADatabaseDidDeleteFolderNotification object:numFolder];
+        NSNotificationName name = VNADatabaseDidDeleteFolderNotification;
+        NSDictionary *userInfo = @{
+            VNADatabaseNotificationFolderIDUserInfoKey: numFolder,
+        };
+        [notificationCenter vna_postNotificationNameOnMainQueue:name
+                                                         object:self
+                                                       userInfo:userInfo];
     }
 	
 	return result;

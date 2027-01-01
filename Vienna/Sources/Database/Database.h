@@ -33,6 +33,8 @@ typedef NS_OPTIONS(NSInteger, VNAQueryScope) {
 
 extern NSNotificationName const VNADatabaseWillDeleteFolderNotification;
 extern NSNotificationName const VNADatabaseDidDeleteFolderNotification;
+extern NSString * const VNADatabaseNotificationFolderUserInfoKey;
+extern NSString * const VNADatabaseNotificationFolderIDUserInfoKey;
 
 @interface Database : NSObject
 
