@@ -1,5 +1,5 @@
 //
-//  NSNotificationAdditions.m
+//  NSNotificationCenter+MainQueueDispatch.h
 //  Vienna
 //
 //  Copyright 2012, 2014 Barijaona Ramaholimihaso; 2017, 2021, 2027 Eitot
@@ -17,24 +17,19 @@
 //  limitations under the License.
 //
 
-#import "NSNotificationAdditions.h"
+@import Foundation;
 
-@implementation NSNotificationCenter (NSNotificationCenterAdditions)
+NS_ASSUME_NONNULL_BEGIN
 
-- (void)vna_postNotificationOnMainThreadWithName:(NSString *)name
-                                          object:(id)object {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self postNotificationName:name object:object];
-    });
-}
+@interface NSNotificationCenter (MainQueueDispatch)
+
+- (void)vna_postNotificationOnMainThreadWithName:(NSNotificationName)name
+                                          object:(nullable id)object;
 
 - (void)vna_postNotificationNameOnMainQueue:(NSNotificationName)name
                                      object:(nullable id)object
-                                   userInfo:(nullable NSDictionary *)userInfo
-{
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self postNotificationName:name object:object userInfo:userInfo];
-    });
-}
+                                   userInfo:(nullable NSDictionary *)userInfo;
 
 @end
+
+NS_ASSUME_NONNULL_END

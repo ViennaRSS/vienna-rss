@@ -30,7 +30,7 @@
 #import "Preferences.h"
 #import "Constants.h"
 #import "OpenReader.h"
-#import "NSNotificationAdditions.h"
+#import "NSNotificationCenter+MainQueueDispatch.h"
 #import "Article.h"
 #import "Folder.h"
 #import "Database.h"

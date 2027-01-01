@@ -101,7 +101,7 @@
 		3AC411A526BBFDFD004A8700 /* WebKitArticleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC411A426BBFDFD004A8700 /* WebKitArticleView.swift */; };
 		3AEED7272F476CDE00D67CD4 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AEED7262F476CDE00D67CD4 /* NetworkMonitor.swift */; };
 		435026E6165DD8BE0018EDB7 /* ArticleRef.m in Sources */ = {isa = PBXBuildFile; fileRef = 435026E5165DD8BE0018EDB7 /* ArticleRef.m */; };
-		4350283E165DE7F60018EDB7 /* NSNotificationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4350283D165DE7F60018EDB7 /* NSNotificationAdditions.m */; };
+		4350283E165DE7F60018EDB7 /* NSNotificationCenter+MainQueueDispatch.m in Sources */ = {isa = PBXBuildFile; fileRef = 4350283D165DE7F60018EDB7 /* NSNotificationCenter+MainQueueDispatch.m */; };
 		43502895165DE9E00018EDB7 /* ActivityLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 43502848165DE9DF0018EDB7 /* ActivityLog.m */; };
 		43502896165DE9E00018EDB7 /* ActivityPanelController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4350284A165DE9DF0018EDB7 /* ActivityPanelController.m */; };
 		43502897165DE9E00018EDB7 /* AppController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4350284C165DE9DF0018EDB7 /* AppController.m */; };
@@ -359,7 +359,7 @@
 		3A171BEE210B551B00B80FBB /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		3A171BF0210B551B00B80FBB /* TRVSURLSessionOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TRVSURLSessionOperation.h; sourceTree = "<group>"; };
 		3A171BF1210B551B00B80FBB /* TRVSURLSessionOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TRVSURLSessionOperation.m; sourceTree = "<group>"; };
-		3A23F13315276935008AF863 /* NSNotificationAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSNotificationAdditions.h; sourceTree = "<group>"; };
+		3A23F13315276935008AF863 /* NSNotificationCenter+MainQueueDispatch.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNotificationCenter+MainQueueDispatch.h"; sourceTree = "<group>"; };
 		3A243F6430139039000B8D82 /* Architecture.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = Architecture.md; path = Documentation/Architecture.md; sourceTree = SOURCE_ROOT; };
 		3A3F3A043013CDFC00197437 /* Plugins.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = Plugins.md; path = Documentation/Plugins.md; sourceTree = SOURCE_ROOT; };
 		3A4DBEC51733C206006DD2AB /* ArticleCellView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArticleCellView.h; sourceTree = "<group>"; };
@@ -388,7 +388,7 @@
 		3AF674562E2239EB00955D05 /* CreateDMG.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = CreateDMG.sh; sourceTree = "<group>"; };
 		430C4AE0166175C20079C9FC /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		435026E5165DD8BE0018EDB7 /* ArticleRef.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArticleRef.m; sourceTree = "<group>"; };
-		4350283D165DE7F60018EDB7 /* NSNotificationAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSNotificationAdditions.m; sourceTree = "<group>"; };
+		4350283D165DE7F60018EDB7 /* NSNotificationCenter+MainQueueDispatch.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNotificationCenter+MainQueueDispatch.m"; sourceTree = "<group>"; };
 		43502848165DE9DF0018EDB7 /* ActivityLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActivityLog.m; sourceTree = "<group>"; };
 		43502849165DE9DF0018EDB7 /* ActivityPanelController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActivityPanelController.h; sourceTree = "<group>"; };
 		4350284A165DE9DF0018EDB7 /* ActivityPanelController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActivityPanelController.m; sourceTree = "<group>"; };
@@ -1436,8 +1436,8 @@
 				F6F12AFC25ABDDE3005B2DCE /* NSFileManager+Paths.m */,
 				F6A464B8272F47BE0071E3F6 /* NSKeyedUnarchiver+Compatibility.h */,
 				F6A464BA272F47BE0071E3F6 /* NSKeyedUnarchiver+Compatibility.m */,
-				3A23F13315276935008AF863 /* NSNotificationAdditions.h */,
-				4350283D165DE7F60018EDB7 /* NSNotificationAdditions.m */,
+				3A23F13315276935008AF863 /* NSNotificationCenter+MainQueueDispatch.h */,
+				4350283D165DE7F60018EDB7 /* NSNotificationCenter+MainQueueDispatch.m */,
 				F6C982FE2E11ABD4005BA1F8 /* NSResponder+EventHandler.h */,
 				F6C982FF2E11ABD4005BA1F8 /* NSResponder+EventHandler.m */,
 				AAF3B14006095E7B0025CC7F /* StringExtensions.h */,
@@ -1908,7 +1908,7 @@
 				F6C983002E11ABD4005BA1F8 /* NSResponder+EventHandler.m in Sources */,
 				F6EBC7912F786B9D000B2279 /* ToggleButtonToolbarItem.swift in Sources */,
 				F6C9DA73271BB55000FC3027 /* AtomFeed.m in Sources */,
-				4350283E165DE7F60018EDB7 /* NSNotificationAdditions.m in Sources */,
+				4350283E165DE7F60018EDB7 /* NSNotificationCenter+MainQueueDispatch.m in Sources */,
 				2FEA5829291FD511008C42D3 /* Criteria+NSPredicate.swift in Sources */,
 				F6A82C172E1584F300B26F6C /* ArticleListConstants.h in Sources */,
 				2F82DCB725CEFC2800F00EE8 /* URL+Blank.swift in Sources */,

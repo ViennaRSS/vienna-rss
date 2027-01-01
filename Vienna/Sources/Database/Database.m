@@ -28,7 +28,7 @@
 #import "StringExtensions.h"
 #import "Constants.h"
 #import "ArticleRef.h"
-#import "NSNotificationAdditions.h"
+#import "NSNotificationCenter+MainQueueDispatch.h"
 #import "Article.h"
 #import "Folder.h"
 #import "Field.h"

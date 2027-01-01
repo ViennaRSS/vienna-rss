@@ -38,7 +38,7 @@
 #import "RefreshManager.h"
 #import "Preferences.h"
 #import "StringExtensions.h"
-#import "NSNotificationAdditions.h"
+#import "NSNotificationCenter+MainQueueDispatch.h"
 #import "Keychain.h"
 #import "ActivityItem.h"
 #import "Article.h"
