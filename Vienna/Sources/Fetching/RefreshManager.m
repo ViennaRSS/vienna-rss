@@ -157,7 +157,7 @@ static void onNotifyCallback(CFNotificationCenterRef center, void *observer, CFS
  */
 -(void)handleWillDeleteFolder:(NSNotification *)nc
 {
-    Folder * folder = [[Database sharedManager] folderFromID:[nc.object integerValue]];
+    Folder *folder = nc.userInfo[VNADatabaseNotificationFolderUserInfoKey];
     if (folder != nil) {
         for (TRVSURLSessionOperation *theRequest in networkQueue.operations) {
             NSMutableURLRequest *urlRequest = (NSMutableURLRequest *)(theRequest.task.originalRequest);

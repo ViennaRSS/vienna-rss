@@ -672,7 +672,8 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 -(void)handleFolderDeleted:(NSNotification *)nc
 {
 	NSInteger currentFolderId = self.controller.currentFolderId;
-	NSInteger folderId = ((NSNumber *)nc.object).integerValue;
+    NSNumber *folderIDNumber = nc.userInfo[VNADatabaseNotificationFolderIDUserInfoKey];
+    NSInteger folderId = folderIDNumber.integerValue;
 	TreeNode * thisNode = [self.rootNode nodeFromID:folderId];
 	TreeNode * nextNode;
 

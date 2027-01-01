@@ -81,14 +81,11 @@
  */
 -(void)handleFolderDeleted:(NSNotification *)nc
 {
-	NSInteger folderId = ((NSNumber *)nc.object).integerValue;
-	NSNumber * folderNumber = @(folderId);
-	InfoPanelController * infoWindow;
-	
-	infoWindow = controllerList[folderNumber];
+    NSNumber *folderID = nc.userInfo[VNADatabaseNotificationFolderIDUserInfoKey];
+	InfoPanelController *infoWindow = controllerList[folderID];
 	if (infoWindow != nil) {
 		[infoWindow close];
-		[controllerList removeObjectForKey:folderNumber];
+		[controllerList removeObjectForKey:folderID];
 	}
 }
 
