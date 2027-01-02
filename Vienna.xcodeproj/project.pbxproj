@@ -84,7 +84,7 @@
 		2FE44CAD25B7995400554E82 /* NSApplication+AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE44CAC25B7995400554E82 /* NSApplication+AppController.swift */; };
 		2FE44CB525B79EDE00554E82 /* WebKitContextMenuCustomizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE44CB425B79EDD00554E82 /* WebKitContextMenuCustomizer.swift */; };
 		2FEA5829291FD511008C42D3 /* Criteria+NSPredicate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FEA5828291FD511008C42D3 /* Criteria+NSPredicate.swift */; };
-		2FF61D2C24F2AE8B00A7E2B5 /* RSSSubscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF61D2B24F2AE8B00A7E2B5 /* RSSSubscriber.swift */; };
+		2FF61D2C24F2AE8B00A7E2B5 /* RSSSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF61D2B24F2AE8B00A7E2B5 /* RSSSource.swift */; };
 		2FF61D2E24F2E71500A7E2B5 /* BrowserTab+RSSSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF61D2D24F2E71500A7E2B5 /* BrowserTab+RSSSource.swift */; };
 		2FF61D3024F2ED1500A7E2B5 /* BrowserTab+Interface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF61D2F24F2ED1500A7E2B5 /* BrowserTab+Interface.swift */; };
 		3A0F2A9E258FCB780036397F /* BrowserTab.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2FDF6FBE218A266A002F77E9 /* BrowserTab.xib */; };
@@ -162,6 +162,7 @@
 		F6209C5A23D3FFA700D5537D /* Vienna.sdef in Resources */ = {isa = PBXBuildFile; fileRef = F6209C5923D3FFA700D5537D /* Vienna.sdef */; };
 		F62581451E29B90B0035E43C /* SearchPanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = F62581441E29B90A0035E43C /* SearchPanel.xib */; };
 		F626F5F424A76B9100D3AAD8 /* Preferences.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F626F5F624A76B9100D3AAD8 /* Preferences.storyboard */; };
+		F62751E830E528CF00F90E2D /* SubscriptionRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = F62751E730E528CF00F90E2D /* SubscriptionRequest.m */; };
 		F6278E5F2EE6F05F00F05464 /* MainWindowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6278E5E2EE6F05F00F05464 /* MainWindowViewController.swift */; };
 		F633157626ED73CB008A3673 /* URLFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F633157526ED73CB008A3673 /* URLFormatter.swift */; };
 		F633157826EE3D06008A3673 /* URLFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F633157726EE3D06008A3673 /* URLFormatterTests.swift */; };
@@ -172,6 +173,7 @@
 		F6449A0325977521005A1EFA /* FeedDiscovery.html in Resources */ = {isa = PBXBuildFile; fileRef = F64499FB259773B9005A1EFA /* FeedDiscovery.html */; };
 		F648C2B81E7F3BEA00CE4043 /* DirectoryMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F648C2B71E7F3BEA00CE4043 /* DirectoryMonitorTests.swift */; };
 		F64C2CCC1E83825D00ED4E04 /* DateFormatterExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = F64C2CCB1E83825D00ED4E04 /* DateFormatterExtension.m */; };
+		F6587A8C30C5969500DF42D3 /* SubscriptionSourceViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F6587A8B30C5969500DF42D3 /* SubscriptionSourceViewController.m */; };
 		F65D6D711E74619E00A30974 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 4398241E1666B3DB00FFE219 /* Credits.rtf */; };
 		F65F2314294E4B5200605F06 /* SeparatorPredicateEditorRowTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65F2313294E4B5200605F06 /* SeparatorPredicateEditorRowTemplate.swift */; };
 		F66BF2BE2F6E85F000496980 /* ToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66BF2BD2F6E85E900496980 /* ToolbarItem.swift */; };
@@ -231,8 +233,10 @@
 		F6CAA5A72C5D8C2E00590858 /* LinkPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5A62C5D8C2E00590858 /* LinkPlugin.m */; };
 		F6CAA5AA2C5D901600590858 /* FeedSourcePlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5A82C5D901600590858 /* FeedSourcePlugin.m */; };
 		F6CAA5AD2C5D91B600590858 /* SyncServerPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CAA5AC2C5D91B600590858 /* SyncServerPlugin.m */; };
+		F6CC419230DD7AD700BE041B /* FeedURL.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CC419130DD7AD700BE041B /* FeedURL.m */; };
 		F6CE47131E7E3DCB0045EAD7 /* ActivityItem.m in Sources */ = {isa = PBXBuildFile; fileRef = F6CE47121E7E3DCB0045EAD7 /* ActivityItem.m */; };
 		F6D0089C1EF95C9D008F2D3B /* InfoPanelManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F6D0089B1EF95C9D008F2D3B /* InfoPanelManager.m */; };
+		F6D31F2830C5D7A0003CE589 /* SubscriptionConfigurationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */; };
 		F6D572AE1E26AA8A00CDA909 /* FeedCredentials.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B01E26AA8A00CDA909 /* FeedCredentials.xib */; };
 		F6D572B11E26AA9000CDA909 /* GroupFolder.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B31E26AA9000CDA909 /* GroupFolder.xib */; };
 		F6D572B41E26AA9900CDA909 /* InfoWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6D572B61E26AA9900CDA909 /* InfoWindow.xib */; };
@@ -352,7 +356,7 @@
 		2FE44CAC25B7995400554E82 /* NSApplication+AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSApplication+AppController.swift"; sourceTree = "<group>"; };
 		2FE44CB425B79EDD00554E82 /* WebKitContextMenuCustomizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebKitContextMenuCustomizer.swift; sourceTree = "<group>"; };
 		2FEA5828291FD511008C42D3 /* Criteria+NSPredicate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Criteria+NSPredicate.swift"; sourceTree = "<group>"; };
-		2FF61D2B24F2AE8B00A7E2B5 /* RSSSubscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSSubscriber.swift; sourceTree = "<group>"; };
+		2FF61D2B24F2AE8B00A7E2B5 /* RSSSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSSource.swift; sourceTree = "<group>"; };
 		2FF61D2D24F2E71500A7E2B5 /* BrowserTab+RSSSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrowserTab+RSSSource.swift"; sourceTree = "<group>"; };
 		2FF61D2F24F2ED1500A7E2B5 /* BrowserTab+Interface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrowserTab+Interface.swift"; sourceTree = "<group>"; };
 		3A171BE0210B551A00B80FBB /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
@@ -504,6 +508,8 @@
 		F6232EF72B4B402F00D01D2A /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Predicates.strings; sourceTree = "<group>"; };
 		F62581441E29B90A0035E43C /* SearchPanel.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SearchPanel.xib; sourceTree = "<group>"; };
 		F626F5F524A76B9100D3AAD8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Preferences.storyboard; sourceTree = "<group>"; };
+		F62751E630E528CF00F90E2D /* SubscriptionRequest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionRequest.h; sourceTree = "<group>"; };
+		F62751E730E528CF00F90E2D /* SubscriptionRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SubscriptionRequest.m; sourceTree = "<group>"; };
 		F6278E5E2EE6F05F00F05464 /* MainWindowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowViewController.swift; sourceTree = "<group>"; };
 		F633157526ED73CB008A3673 /* URLFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = URLFormatter.swift; sourceTree = "<group>"; };
 		F633157726EE3D06008A3673 /* URLFormatterTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = URLFormatterTests.swift; sourceTree = "<group>"; };
@@ -524,6 +530,8 @@
 		F648C2B71E7F3BEA00CE4043 /* DirectoryMonitorTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DirectoryMonitorTests.swift; sourceTree = "<group>"; };
 		F64C2CCA1E83825D00ED4E04 /* DateFormatterExtension.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DateFormatterExtension.h; sourceTree = "<group>"; };
 		F64C2CCB1E83825D00ED4E04 /* DateFormatterExtension.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DateFormatterExtension.m; sourceTree = "<group>"; };
+		F6587A8A30C5969500DF42D3 /* SubscriptionSourceViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionSourceViewController.h; sourceTree = "<group>"; };
+		F6587A8B30C5969500DF42D3 /* SubscriptionSourceViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SubscriptionSourceViewController.m; sourceTree = "<group>"; };
 		F65F2313294E4B5200605F06 /* SeparatorPredicateEditorRowTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeparatorPredicateEditorRowTemplate.swift; sourceTree = "<group>"; };
 		F66A7E542A019006002F5D5E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Predicates.strings; sourceTree = "<group>"; };
 		F66BF2BD2F6E85E900496980 /* ToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarItem.swift; sourceTree = "<group>"; };
@@ -655,10 +663,15 @@
 		F6CAA5A92C5D901600590858 /* FeedSourcePlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FeedSourcePlugin.h; sourceTree = "<group>"; };
 		F6CAA5AB2C5D91B600590858 /* SyncServerPlugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncServerPlugin.h; sourceTree = "<group>"; };
 		F6CAA5AC2C5D91B600590858 /* SyncServerPlugin.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncServerPlugin.m; sourceTree = "<group>"; };
+		F6CC419030DD7AD700BE041B /* FeedURL.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FeedURL.h; sourceTree = "<group>"; };
+		F6CC419130DD7AD700BE041B /* FeedURL.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FeedURL.m; sourceTree = "<group>"; };
 		F6CE47111E7E3DBD0045EAD7 /* ActivityItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActivityItem.h; sourceTree = "<group>"; };
 		F6CE47121E7E3DCB0045EAD7 /* ActivityItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActivityItem.m; sourceTree = "<group>"; };
 		F6D0089B1EF95C9D008F2D3B /* InfoPanelManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InfoPanelManager.m; sourceTree = "<group>"; };
 		F6D0089D1EF95CAC008F2D3B /* InfoPanelManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InfoPanelManager.h; sourceTree = "<group>"; };
+		F6D31F2630C5D7A0003CE589 /* SubscriptionConfigurationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionConfigurationViewController.h; sourceTree = "<group>"; };
+		F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SubscriptionConfigurationViewController.m; sourceTree = "<group>"; };
+		F6D474E330D76FC1005FCA01 /* SubscriptionEditing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SubscriptionEditing.h; sourceTree = "<group>"; };
 		F6D5732A1E26B19E00CDA909 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/FeedCredentials.xib; sourceTree = "<group>"; };
 		F6D5732B1E26B19F00CDA909 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/GroupFolder.xib; sourceTree = "<group>"; };
 		F6D5732C1E26B19F00CDA909 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/InfoWindow.xib; sourceTree = "<group>"; };
@@ -840,7 +853,7 @@
 				2FDF6FBB218A265A002F77E9 /* WebKit browser */,
 				2FDF6FC5218A26B0002F77E9 /* Browser.swift */,
 				2FDF6FC7218A289A002F77E9 /* Tab.swift */,
-				2FF61D2B24F2AE8B00A7E2B5 /* RSSSubscriber.swift */,
+				2FF61D2B24F2AE8B00A7E2B5 /* RSSSource.swift */,
 				2F779110253B17C5004ED4EF /* BrowserContextMenuDelegate.swift */,
 			);
 			name = Browser;
@@ -1452,11 +1465,20 @@
 		F6F202992D19A0A1004BB948 /* Subscribing */ = {
 			isa = PBXGroup;
 			children = (
+				F6D474E330D76FC1005FCA01 /* SubscriptionEditing.h */,
+				F62751E630E528CF00F90E2D /* SubscriptionRequest.h */,
+				F62751E730E528CF00F90E2D /* SubscriptionRequest.m */,
 				F6F2029D2D19DD3A004BB948 /* SubscribeViewController.h */,
 				F6F2029E2D19DD3A004BB948 /* SubscribeViewController.m */,
+				F6587A8A30C5969500DF42D3 /* SubscriptionSourceViewController.h */,
+				F6587A8B30C5969500DF42D3 /* SubscriptionSourceViewController.m */,
+				F6D31F2630C5D7A0003CE589 /* SubscriptionConfigurationViewController.h */,
+				F6D31F2730C5D7A0003CE589 /* SubscriptionConfigurationViewController.m */,
 				031E082E19DFA3A900194F9F /* SubscriptionModel.h */,
 				031E082F19DFA3A900194F9F /* SubscriptionModel.m */,
 				F615824223834D6500D2BD41 /* FeedDiscoverer.swift */,
+				F6CC419030DD7AD700BE041B /* FeedURL.h */,
+				F6CC419130DD7AD700BE041B /* FeedURL.m */,
 			);
 			path = Subscribing;
 			sourceTree = "<group>";
@@ -1878,6 +1900,7 @@
 				0349813E1A206FD900014F29 /* GeneralPreferencesViewController.m in Sources */,
 				2F5AC4202198E1AA00A7EDDE /* TitleChangingTabViewItem.swift in Sources */,
 				2F2280382271B18A005D1023 /* ArticleStyleLoader.swift in Sources */,
+				F6D31F2830C5D7A0003CE589 /* SubscriptionConfigurationViewController.m in Sources */,
 				AAFAF3FE088056D800DAFF04 /* Keychain.m in Sources */,
 				032280311A33BCD8007DE933 /* Article.m in Sources */,
 				F6B3561525616313008CA1ED /* DownloadItem.m in Sources */,
@@ -1911,6 +1934,7 @@
 				4350283E165DE7F60018EDB7 /* NSNotificationAdditions.m in Sources */,
 				2FEA5829291FD511008C42D3 /* Criteria+NSPredicate.swift in Sources */,
 				F6A82C172E1584F300B26F6C /* ArticleListConstants.h in Sources */,
+				F62751E830E528CF00F90E2D /* SubscriptionRequest.m in Sources */,
 				2F82DCB725CEFC2800F00EE8 /* URL+Blank.swift in Sources */,
 				F633157626ED73CB008A3673 /* URLFormatter.swift in Sources */,
 				F6CAA5A42C5D8B9A00590858 /* ScriptPlugin.m in Sources */,
@@ -1922,7 +1946,7 @@
 				2FE44CAD25B7995400554E82 /* NSApplication+AppController.swift in Sources */,
 				F6CE47131E7E3DCB0045EAD7 /* ActivityItem.m in Sources */,
 				43502897165DE9E00018EDB7 /* AppController.m in Sources */,
-				2FF61D2C24F2AE8B00A7E2B5 /* RSSSubscriber.swift in Sources */,
+				2FF61D2C24F2AE8B00A7E2B5 /* RSSSource.swift in Sources */,
 				43502898165DE9E00018EDB7 /* ArticleController.m in Sources */,
 				4350289A165DE9E00018EDB7 /* ArticleListView.m in Sources */,
 				F615824323834D6500D2BD41 /* FeedDiscoverer.swift in Sources */,
@@ -1977,8 +2001,10 @@
 				435028AF165DE9E00018EDB7 /* RefreshManager.m in Sources */,
 				F6AFC16D2CAFCD2E00106E80 /* SettingsTabViewController.swift in Sources */,
 				F6C136622D07408E009E42F8 /* HTMLParser.swift in Sources */,
+				F6CC419230DD7AD700BE041B /* FeedURL.m in Sources */,
 				435028B0165DE9E00018EDB7 /* SmartFolder.m in Sources */,
 				435028B1165DE9E00018EDB7 /* SearchMethod.m in Sources */,
+				F6587A8C30C5969500DF42D3 /* SubscriptionSourceViewController.m in Sources */,
 				F6CAA5AA2C5D901600590858 /* FeedSourcePlugin.m in Sources */,
 				435028B2165DE9E00018EDB7 /* SearchPanel.m in Sources */,
 				435028B3165DE9E00018EDB7 /* EnclosureView.m in Sources */,

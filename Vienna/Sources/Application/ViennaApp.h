@@ -22,6 +22,7 @@
 
 @class Folder;
 @class Article;
+@protocol VNASubscriptionEditing;
 
 #import "FeedListConstants.h"
 
@@ -44,6 +45,8 @@
 
 // New subscription
 -(id)handleNewSubscription:(NSScriptCommand *)cmd;
+
+@property (weak, nonatomic) id<VNASubscriptionEditing> subscriptionEditing;
 
 // New tab
 -(id)handleNewTab:(NSScriptCommand *)cmd;

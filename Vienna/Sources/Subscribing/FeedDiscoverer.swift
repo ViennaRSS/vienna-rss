@@ -129,20 +129,6 @@ final class FeedDiscoverer: NSObject {
 
 }
 
-// MARK: - Nested types
-
-@objc(VNAFeedURL)
-class FeedURL: NSObject {
-    @objc let absoluteURL: URL
-    @objc let title: String?
-
-    @objc(initWithURL:title:)
-    init(url: URL, title: String?) {
-        absoluteURL = url
-        self.title = title
-    }
-}
-
 // MARK: - HTMLParserDelegate
 
 extension FeedDiscoverer: HTMLParserDelegate {

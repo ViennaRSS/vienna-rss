@@ -98,8 +98,10 @@
 -(BOOL)handleKeyDown:(NSEvent *)event;
 -(void)openURLInDefaultBrowser:(NSURL *)url;
 -(void)selectFolder:(NSInteger)folderId;
--(void)createSubscriptionInCurrentLocationForUrl:(NSURL *)url;
--(void)createNewSubscription:(NSString *)urlString underFolder:(NSInteger)parentId afterChild:(NSInteger)predecessorId;
+- (void)createNewSubscription:(NSString *)urlString
+                   folderName:(NSString *)folderName
+                  underFolder:(NSInteger)parentId
+                   afterChild:(NSInteger)predecessorId;
 -(void)markSelectedFoldersRead:(NSArray *)arrayOfFolders;
 -(void)doSafeInitialisation;
 -(void)clearUndoStack;

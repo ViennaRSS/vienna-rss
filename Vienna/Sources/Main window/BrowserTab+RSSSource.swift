@@ -33,22 +33,21 @@ extension BrowserTab: RSSSource {
         }
     }
 
-    var rssSubscriber: (any RSSSubscriber)? {
+    var rssSubscriber: (any SubscriptionEditing)? {
         get {
-            self.rssDelegate
+            _rssSubscriber
         }
         set {
-            self.rssDelegate = newValue
+            _rssSubscriber = newValue
             refreshRSSState()
         }
     }
 
     @IBAction private func subscribe(_ sender: Any) {
-        if let rssSubscriber = self.rssSubscriber, !self.rssUrls.isEmpty {
-            if let sender = sender as? NSObject {
-                rssSubscriber.subscribeToRSS(self.rssUrls, uiElement: sender)
-            } else {
-                rssSubscriber.subscribeToRSS(self.rssUrls)
+        if let rssSubscriber {
+            for url in rssUrls {
+                let request = SubscriptionRequest(url: url)
+                rssSubscriber.addSubscription(for: request)
             }
         }
     }

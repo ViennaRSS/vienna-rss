@@ -24,6 +24,7 @@
 
 @class AppController;
 @class FolderView;
+@protocol VNASubscriptionEditing;
 
 @interface FoldersTree : NSViewController <FolderViewDelegate,
                                            NSOutlineViewDataSource,
@@ -53,5 +54,7 @@
 -(NSArray *)children:(NSInteger)folderId;
 @property (nonatomic, readonly) NSView *mainView;
 -(void)setSearch:(NSString *)string;
+
+@property (weak, nonatomic) id<VNASubscriptionEditing> subscriptionEditing;
 
 @end

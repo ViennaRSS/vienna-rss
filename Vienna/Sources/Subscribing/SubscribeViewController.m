@@ -2,7 +2,7 @@
 //  SubscribeViewController.m
 //  Vienna
 //
-//  Copyright 2004-2005 Steve Palmer, 2024 Eitot
+//  Copyright 2004-2005 Steve Palmer; 2024-2026 Eitot
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -20,34 +20,28 @@
 #import "SubscribeViewController.h"
 
 #import "AppController.h"
-#import "Database.h"
-#import "FeedSourcePlugin.h"
-#import "PluginManager.h"
-#import "StringExtensions.h"
-#import "SubscriptionModel.h"
+#import "FeedURL.h"
+#import "Folder.h"
+#import "SubscriptionConfigurationViewController.h"
+#import "SubscriptionRequest.h"
+#import "SubscriptionSourceViewController.h"
 
-static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
+static NSStoryboardName const VNASubscribeStoryboardName = @"Subscribe";
 
-@interface VNASubscribeViewController ()
+@interface VNASubscribeViewController () <VNASubscriptionSourceViewControllerDelegate,
+                                          VNASubscriptionConfigurationViewControllerDelegate>
 
-@property (weak, nonatomic) NSMenuItem *webPageMenuItem;
-@property (weak, nonatomic) NSMenuItem *localFileMenuItem;
+@property (nonatomic) VNAFeedURL *selectedFeedURL;
 
 @end
 
-@implementation VNASubscribeViewController {
-    IBOutlet NSTextField *linkTitle;
-    IBOutlet NSTextField *feedURL;
-    IBOutlet NSPopUpButton *feedSource;
-    IBOutlet NSButton *subscribeButton;
-    IBOutlet NSButton *siteHomePageButton;
-}
+@implementation VNASubscribeViewController
 
 // MARK: Initialization
 
-+ (VNASubscribeViewController *)instantiateFromStoryboard
++ (instancetype)instantiateFromStoryboard
 {
-    NSStoryboard *storyboard = [NSStoryboard storyboardWithName:VNAStoryboardNameSubscribe
+    NSStoryboard *storyboard = [NSStoryboard storyboardWithName:VNASubscribeStoryboardName
                                                          bundle:NSBundle.mainBundle];
     return [storyboard instantiateInitialController];
 }
@@ -58,194 +52,146 @@ static NSStoryboardName const VNAStoryboardNameSubscribe = @"Subscribe";
 {
     [super viewDidLoad];
 
-    NSString *webPageMenuItemTitle = NSLocalizedString(@"URL", @"Title of a menu item");
-    NSMenuItem *webPageMenuItem = [[NSMenuItem alloc] initWithTitle:webPageMenuItemTitle
-                                                             action:NULL
-                                                      keyEquivalent:@""];
-    webPageMenuItem.representedObject =
-        NSLocalizedString(@"Enter URL of RSS feed",
-                          @"An instruction that will be shown above a text field.");
-    [feedSource.menu addItem:webPageMenuItem];
-    self.webPageMenuItem = webPageMenuItem;
-
-    NSString *localFileMenuItemTitle = NSLocalizedString(@"Local file", @"Title of a menu item");
-    NSMenuItem *localFileMenuItem = [[NSMenuItem alloc] initWithTitle:localFileMenuItemTitle
-                                                               action:NULL
-                                                        keyEquivalent:@""];
-    localFileMenuItem.representedObject =
-        NSLocalizedString(@"Enter the path under your home folder",
-                          @"An instruction that will be shown above a text field.");
-    [feedSource.menu addItem:localFileMenuItem];
-    self.localFileMenuItem = localFileMenuItem;
-
-    PluginManager *pluginManager = APPCONTROLLER.pluginManager;
-    NSArray<VNAPlugin *> *plugins = [pluginManager pluginsOfType:[VNAFeedSourcePlugin class]];
-    if (plugins.count > 0) {
-        [feedSource.menu addItem:[NSMenuItem separatorItem]];
-        for (VNAPlugin *plugin in plugins) {
-            NSMenuItem *feedMenuItem = [[NSMenuItem alloc] initWithTitle:plugin.displayName
-                                                                  action:NULL
-                                                           keyEquivalent:@""];
-            feedMenuItem.representedObject = plugin;
-            [feedSource.menu addItem:feedMenuItem];
-        }
-    }
-
-    feedURL.delegate = self;
+    [self embedChildViewController:[self subscriptionSourceViewController]];
 }
 
-- (void)viewWillAppear
-{
-    [super viewWillAppear];
+// MARK: Private methods
 
-    // Look on the pasteboard to see if there's an http:// url and, if so, prime the
-    // URL field with it. A handy shortcut.
-    NSString *candidateURL = self.initialURL.absoluteString;
-    BOOL fromClipboard = NO;
-    if (!candidateURL) {
-        NSData *pboardData = [NSPasteboard.generalPasteboard dataForType:NSPasteboardTypeString];
-        if (pboardData) {
-            NSString *pasteString =
-                [[NSString alloc] initWithData:pboardData
-                                      encoding:NSASCIIStringEncoding]
-                    .vna_trimmed;
-            NSString *lowerCasePasteString = pasteString.lowercaseString;
-            if (lowerCasePasteString &&
-                ([lowerCasePasteString hasPrefix:@"http://"] ||
-                 [lowerCasePasteString hasPrefix:@"https://"] ||
-                 [lowerCasePasteString hasPrefix:@"feed://"])) {
-                candidateURL = pasteString;
-                fromClipboard = YES;
+- (VNASubscriptionSourceViewController *)subscriptionSourceViewController
+{
+    NSStoryboardControllerCreator creator = ^id _Nullable(NSCoder *coder) {
+        return [[VNASubscriptionSourceViewController alloc] initWithCoder:coder
+                                                               initialURL:self.request.url
+                                                                 delegate:self];
+    };
+    VNASubscriptionSourceViewController *viewController =
+        [self.storyboard instantiateControllerWithIdentifier:VNASubscriptionSourceViewControllerSceneIdentifier
+                                                     creator:creator];
+    return viewController;
+}
+
+- (VNASubscriptionConfigurationViewController *)subscriptionConfigurationViewController
+{
+    NSStoryboardControllerCreator creator = ^id _Nullable(NSCoder *coder) {
+        VNASubscriptionRequest *request = self.request;
+        return [[VNASubscriptionConfigurationViewController alloc] initWithCoder:coder
+                                                                         feedURL:self.selectedFeedURL
+                                                            suggestedGroupFolder:request.groupFolder
+                                                          suggestedSiblingFolder:request.siblingFolder
+                                                                        delegate:self];
+    };
+    VNASubscriptionConfigurationViewController *viewController =
+        [self.storyboard instantiateControllerWithIdentifier:VNASubscriptionConfigurationViewControllerSceneIdentifier
+                                                     creator:creator];
+    return viewController;
+}
+
+// This method assumes that the autoresizing mask is used for Auto Layout.
+- (void)embedChildViewController:(NSViewController *)viewController
+{
+    [self addChildViewController:viewController];
+
+    NSView *parentView = self.view;
+    NSView *childView = viewController.view;
+    [parentView addSubview:childView];
+    childView.frame = parentView.bounds;
+}
+
+- (void)transitionFromChildViewController:(NSViewController *)oldViewController
+                    toChildViewController:(NSViewController *)newViewController
+{
+    [self addChildViewController:newViewController];
+
+    // To have a flowing, animated transition between the views, the window's
+    // content size has to be updated as well. For this, the new child view's
+    // target size has to be obtained first.
+    NSView *parentView = self.view;
+    NSSize parentSize = parentView.bounds.size;
+    NSView *newChildView = newViewController.view;
+
+    // Keep the current width, which the user may have changed, unless the new
+    // child view's fitting width is wider.
+    CGFloat targetWidth = MAX(parentSize.width, newChildView.fittingSize.width);
+
+    // The new child view's fitting height (for the target width) can only be
+    // obtained once the new child view's layout is calculated, which will not
+    // have happened yet. Therefore, the new child view will update its layout
+    // now, while being constrained by the target width.
+    NSLayoutConstraint *widthConstraint =
+        [newChildView.widthAnchor constraintEqualToConstant:targetWidth];
+    [newChildView addConstraint:widthConstraint];
+    [newChildView layoutSubtreeIfNeeded];
+    CGFloat targetHeight = newChildView.fittingSize.height;
+    [newChildView removeConstraint:widthConstraint];
+
+    NSSize newViewSize = NSMakeSize(targetWidth, targetHeight);
+    BOOL windowShouldResize = !NSEqualSizes(newViewSize, parentSize);
+
+    [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+        context.allowsImplicitAnimation = YES;
+
+        if (windowShouldResize) {
+            NSWindow *window = parentView.window;
+            if ([window.contentViewController isEqual:self] && window.isSheet) {
+                [window setContentSize:newViewSize];
             }
         }
-    }
-    // Work around (wrong) duplicate schemes
-    NSString *lowercaseURL = candidateURL.lowercaseString;
-    if ([lowercaseURL hasPrefix:@"feed:http://"] ||
-        [lowercaseURL hasPrefix:@"feed:https://"]) {
-        candidateURL = [candidateURL substringFromIndex:@"feed:".length];
-    }
-    // populate the sheet's text field for URL
-    if (candidateURL) {
-        feedURL.stringValue = candidateURL;
-    } else {
-        feedURL.stringValue = @"";
-    }
-    if (fromClipboard) {
-        [feedURL selectText:self];
-    }
 
-    [self enableSubscribeButton];
-    [self setLinkTitle];
+        // The transition must use the NSViewControllerTransitionNone option,
+        // otherwise it will interfere with the animation context animations.
+        [self transitionFromViewController:oldViewController
+                          toViewController:newViewController
+                                   options:NSViewControllerTransitionNone
+                         completionHandler:^{
+            newChildView.translatesAutoresizingMaskIntoConstraints = NO;
+            [NSLayoutConstraint activateConstraints:@[
+                [newChildView.topAnchor constraintEqualToAnchor:parentView.topAnchor],
+                [newChildView.bottomAnchor constraintEqualToAnchor:parentView.bottomAnchor],
+                [newChildView.leadingAnchor constraintEqualToAnchor:parentView.leadingAnchor],
+                [newChildView.trailingAnchor constraintEqualToAnchor:parentView.trailingAnchor],
+            ]];
 
-    [self.view.window makeFirstResponder:feedURL];
+            [oldViewController removeFromParentViewController];
+        }];
+    }];
 }
 
-// MARK: Subscribing
+// MARK: - VNASubscriptionSourceViewControllerDelegate
 
-// Handle the URL subscription button.
-- (IBAction)doSubscribe:(id)sender
+- (void)subscriptionSourceViewController:(VNASubscriptionSourceViewController *)viewController
+                    didFinishWithFeedURL:(VNAFeedURL *)feedURL
 {
-    NSString *feedURLString = feedURL.stringValue.vna_trimmed;
-    // Replace feed:// with http:// if necessary
-    if ([feedURLString hasPrefix:@"feed://"]) {
-        feedURLString = [NSString stringWithFormat:@"http://%@",
-                                                   [feedURLString substringFromIndex:7]];
-    }
+    self.selectedFeedURL = feedURL;
 
-    // Format the URL based on the selected feed source.
-    NSMenuItem *selectedItem = feedSource.selectedItem;
-    NSURL *rssFeedURL = nil;
-    if ([selectedItem isEqual:self.webPageMenuItem]) {
-        rssFeedURL = [NSURL URLWithString:feedURLString];
-    } else if ([selectedItem isEqual:self.localFileMenuItem]) {
-        rssFeedURL = [NSURL fileURLWithPath:feedURLString.stringByExpandingTildeInPath];
-    } else if ([selectedItem.representedObject isKindOfClass:[VNAFeedSourcePlugin class]]) {
-        VNAFeedSourcePlugin *plugin = selectedItem.representedObject;
-        NSString *linkTemplate = plugin.queryString;
-        if (linkTemplate.length > 0) {
-            rssFeedURL = [NSURL URLWithString:[NSString stringWithFormat:linkTemplate,
-                                                                         feedURLString]];
-        }
-    }
-
-    // Validate the subscription, possibly replacing the feedURLString with a real one if
-    // it originally pointed to a web page.
-    rssFeedURL = [[[SubscriptionModel alloc] init] verifiedFeedURLFromURL:rssFeedURL];
-    NSAssert(rssFeedURL, @"No valid URL verified to attempt subscription !");
-
-    // Check if we have already subscribed to this feed by seeing if a folder exists in the db
-    if ([Database.sharedManager folderFromFeedURL:rssFeedURL.absoluteString]) {
-        NSAlert *alert = [[NSAlert alloc] init];
-        alert.messageText = NSLocalizedString(@"Error", @"Already subscribed title");
-        alert.informativeText = NSLocalizedString(@"You are already subscribed to that feed",
-                                                  @"You are already subscribed to that feed");
-        [alert runModal];
-    }
-
-    // call the controller to create the new subscription
-    // or select the existing one if it already exists
-    [APPCONTROLLER createSubscriptionInCurrentLocationForUrl:rssFeedURL];
-
-    // Close the window
-    [self dismissController:sender];
+    [self transitionFromChildViewController:viewController
+                      toChildViewController:[self subscriptionConfigurationViewController]];
 }
 
-// Called when the user changes the selection in the popup menu.
-- (IBAction)doLinkSourceChanged:(id)sender
+- (void)subscriptionSourceViewControllerDidCancel:(VNASubscriptionSourceViewController *)viewController
 {
-    [self setLinkTitle];
+    [self dismissController:self];
 }
 
-// Set the text of the label that prompts for the link based on the source
-// that the user selected from the popup menu.
-- (void)setLinkTitle
+// MARK: - VNASubscriptionConfigurationViewControllerDelegate
+
+- (void)subscriptionConfigurationViewController:(VNASubscriptionConfigurationViewController *)viewController
+                            didSelectFolderName:(NSString *)folderName
+                                    groupFolder:(nullable Folder *)groupFolder
+                                  siblingFolder:(nullable Folder *)siblingFolder
 {
-    NSMenuItem *feedSourceItem = feedSource.selectedItem;
-    NSString *linkTitleString = nil;
-    BOOL showButton = NO;
-    if (feedSourceItem) {
-        id representedObject = feedSourceItem.representedObject;
-        if ([representedObject isKindOfClass:[NSString class]]) {
-            linkTitleString = representedObject;
-            showButton = NO;
-        } else if ([representedObject isKindOfClass:[VNAFeedSourcePlugin class]]) {
-            VNAFeedSourcePlugin *plugin = representedObject;
-            linkTitleString = plugin.hintLabel;
-            showButton = plugin.homePageURL != nil;
-        }
-    }
-    if (!linkTitleString) {
-        linkTitleString = @"Link";
-    }
-    linkTitle.stringValue = [NSString stringWithFormat:@"%@:", linkTitleString];
-    siteHomePageButton.hidden = !showButton;
+    NSInteger groupFolderID = groupFolder ? groupFolder.itemId : -1;
+    NSInteger siblingFolderID = siblingFolder ? siblingFolder.itemId : -1;
+    [APPCONTROLLER createNewSubscription:self.selectedFeedURL.absoluteURL.absoluteString
+                              folderName:folderName
+                             underFolder:groupFolderID
+                              afterChild:siblingFolderID];
+
+    [self dismissController:self];
 }
 
-- (IBAction)doShowSiteHomePage:(id)sender
+- (void)subscriptionConfigurationViewControllerDidCancel:(VNASubscriptionConfigurationViewController *)viewController
 {
-    id representedObject = feedSource.selectedItem.representedObject;
-    if ([representedObject isKindOfClass:[VNAFeedSourcePlugin class]]) {
-        VNAFeedSourcePlugin *plugin = representedObject;
-        [NSWorkspace.sharedWorkspace openURL:plugin.homePageURL];
-    }
-}
-
-// Enable or disable the Subscribe button depending on whether or not there is a non-blank
-// string in the input fields.
-- (void)enableSubscribeButton
-{
-    NSString *feedURLString = feedURL.stringValue;
-    subscribeButton.enabled = !feedURLString.vna_isBlank;
-}
-
-// MARK: - NSTextFieldDelegate
-
-- (void)controlTextDidChange:(NSNotification *)obj
-{
-    if ([obj.object isEqual:feedURL]) {
-        [self enableSubscribeButton];
-    }
+    [self dismissController:self];
 }
 
 @end

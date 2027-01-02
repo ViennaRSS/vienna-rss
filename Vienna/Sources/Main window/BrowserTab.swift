@@ -59,7 +59,8 @@ class BrowserTab: NSViewController {
     var navigationEndHandler: [(_ success: Bool) -> Void] = []
 
     /// backing storage only, access via rssSubscriber property
-    weak var rssDelegate: (any RSSSubscriber)?
+    weak var _rssSubscriber: (any SubscriptionEditing)? // swiftlint:disable:this identifier_name
+
     /// backing storage only, access via rssUrl property
     var rssFeedUrls: [URL] = []
 
